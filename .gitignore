@@ -172,7 +172,7 @@ cython_debug/
 .env.*
 env-*
 !.env.example
-!.env_example
+
 
 # KIS 접근 토큰 (batch_scripts / kafka_utils / trading_scripts 등 어디에 생겨도)
 access_token*.json
@@ -223,3 +223,31 @@ kafka_utils/test.txt
 
 # 서버 운영 메모 (내부망 정보 포함)
 db_utils/migrations/TODO_*.md
+
+# ============================================================
+# 쓰지 않는 옛 파일 — 로컬에만 남겨 둔다 (2026-12-17 정리)
+#   import 그래프·cron·Docker·문서 어디서도 쓰지 않는 것들
+# ============================================================
+/__init__.py
+/main.py
+/auth.py
+/db_info.py
+/daily_stock_batch.py
+/test_us_and_logging.py
+/test_web_ml_db.py
+/.env_example
+/docker-compose.yml
+kafka_utils/
+redis_utils/
+slack_utils/
+stocks_info/
+batch_scripts/kosdaq_batch.py
+trading_scripts/kafka_func.py
+trading_scripts/stock_batch.py
+trading_scripts/stock_func.py
+trading_scripts/kospi_code.py
+trading_scripts/kosdaq_code.py
+trading_scripts/chart_generator.py
+trading_scripts/daily_stock_batch.py
+/requirements.txt
+trading_scripts/samsung_chart.png

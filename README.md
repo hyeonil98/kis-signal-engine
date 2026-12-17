@@ -4,21 +4,90 @@
 
 **주문은 내지 않는다.** 같은 계좌에 주문을 내는 곳은 [kis-trading-agent](https://github.com/hyeonil98/kis-trading-agent) 하나다(2026-12-17부터). 이 프로젝트는 `finance_db`에 데이터와 후보(`tb_strategy_picks`)를 쓰고, kis-trading-agent가 그걸 읽어 사고판다. `kis_api`의 주문 API는 설정과 상관없이 막혀 있다.
 
+## 사용 기술
+
+| 영역 | 기술 |
+|---|---|
+| 언어·패키지 | Python 3.13, [uv](https://docs.astral.sh/uv/) |
+| 외부 API | 한국투자증권 Open API (REST, 실시간 WebSocket 구독 프레임) |
+| 저장소 | MySQL 9 (`finance_db`), SQLAlchemy + PyMySQL, 분봉 테이블 월별 RANGE 파티션 |
+| 데이터 처리 | pandas, NumPy, PyArrow (Parquet) |
+| 모델 | LightGBM, scikit-learn (`signal_engine`, `ml_trading`), Streamlit (실험용 대시보드) |
+| 웹 | FastAPI, Uvicorn, Jinja2 템플릿, 바닐라 JS, Chart.js |
+| 알림 | Slack SDK |
+| 운영 | cron 배치(`setup_cron.sh`), Docker (웹), rsync 배포 |
+| 테스트 | pytest |
+
+## 아키텍처
+
+```mermaid
+flowchart LR
+    KIS["KIS Open API"]
+
+    subgraph API["kis-signal-engine (이 저장소)"]
+        CRON["cron → run_batch.py<br/>수집·지표·후보 선정"]
+        WEB["FastAPI 웹<br/>백테스트·전략 빌더·스크리너·모니터링"]
+        SIG["signal_engine<br/>종목 점수 모델"]
+    end
+
+    DB[("MySQL finance_db")]
+
+    subgraph AG["kis-trading-agent"]
+        RUN["전략 실행기<br/>15:10 매수 · 익일 청산"]
+        LLM["LLM 분석 에이전트"]
+    end
+
+    KIS -- 시세·수급 조회 --> CRON
+    CRON -- 일봉·분봉·지표·스냅샷 --> DB
+    CRON -- tb_strategy_picks --> DB
+    DB --> WEB
+    DB --> SIG
+    DB -- 후보·지표 (읽기) --> RUN
+    DB -- 지표 (읽기) --> LLM
+    RUN -- 주문 --> KIS
+    RUN -- tb_live_trades --> DB
+```
+
+역할을 둘로 나눴다. 이 저장소는 **데이터를 쌓고 후보를 고르는 쪽**이고, 주문은 [kis-trading-agent](https://github.com/hyeonil98/kis-trading-agent)만 낸다. 같은 계좌에 주문을 내는 프로그램이 둘이면 서로의 포지션을 팔거나 한도를 따로 계산하게 되기 때문이다. 두 프로젝트는 DB 테이블로만 연결된다.
+
+| 테이블 | 쓰는 쪽 | 읽는 쪽 |
+|---|---|---|
+| `daily_stock_prices`, `tb_technical_indicators`, `tb_minute_candles` 등 | 이 저장소 (배치) | 웹, signal_engine, kis-trading-agent |
+| `tb_strategy_configs` | 이 저장소 (웹 전략 빌더) | 배치 `picks` |
+| `tb_strategy_picks` | 이 저장소 (배치 `picks`) | kis-trading-agent 전략 실행기 |
+| `tb_live_trades` | kis-trading-agent 전략 실행기 | 이 저장소 (웹 모니터링·매매 이력) |
+
+KIS 접근 토큰은 앱키당 하나만 유효하므로 두 프로젝트가 같은 캐시 파일(`~/KIS/config/`)을 쓴다.
+
+### 하루 일정 (평일, KST)
+
+| 시각 | 단계 | 내용 |
+|---|---|---|
+| 07:30 | `download` | 종목 마스터 내려받기 |
+| 14:45 | `picks` | 직전 영업일 지표로 종가 베팅 후보 선정 |
+| 15:10 | (kis-trading-agent) | 후보 매수 |
+| 15:30 / 15:35 | `partition`, `minute` | 분봉 파티션 확보, 당일 분봉 수집 |
+| 16:10 | `daily` | 일봉 수집 |
+| 17:30 | `technical` | 기술지표·캔들 패턴 계산 |
+| 21:00 | `kis_*` | 투자자 동향·프로그램 매매 등 KIS 스냅샷과 피처 |
+
+전체 일정은 `setup_cron.sh`에 있다.
+
 ## 구성
 
 ```
 .
-├── kis_api/           KIS Open API 클라이언트 (국내 157 · 해외 46 · 실시간 33개, 생성 코드)
-├── batch_scripts/     데이터 수집 배치 (run_batch.py)
-├── trading_scripts/   백테스트, 전략 (주문 코드 없음)
-├── signal_engine/     종목 점수 모델 (개발 중)
-├── ml_trading/        초기 LightGBM 실험 (signal_engine으로 대체 중)
-├── web/               FastAPI 관리 화면
-├── db_utils/          DB 연결, 샤딩, 마이그레이션
-├── common_utils/      로깅, Slack 알림, KIS 응답 파싱
-├── redis_utils/ kafka_utils/ stocks_info/ research/
-├── tests/
-└── docs/
+├── kis_api/           KIS Open API 클라이언트 (국내 157 · 해외 46 · 실시간 33개, 생성 코드). 주문 API는 막혀 있음
+├── batch_scripts/     수집·지표·후보 선정 배치 (run_batch.py 가 단계 실행기)
+├── trading_scripts/   전략 정의(strategies/), 백테스트 엔진, 조회 전용 KIS 클라이언트
+├── signal_engine/     종목 점수 모델 (LightGBM, walk-forward 검증, 개발 중)
+├── ml_trading/        초기 LightGBM 실험 (signal_engine 으로 대체 중)
+├── web/               FastAPI 관리 화면 (templates/, static/)
+├── db_utils/          DB 연결, 쿼리 모음(db_info.py), 샤딩, 마이그레이션(migrations/)
+├── common_utils/      로깅, Slack 알림, KRX 휴장일, KIS 응답 파싱
+├── research/          일회성 분석·KIS API 실측 스크립트
+├── tests/             pytest (KIS·DB 없이 도는 단위 테스트)
+└── docs/              설계 문서
 ```
 
 ## 설치
