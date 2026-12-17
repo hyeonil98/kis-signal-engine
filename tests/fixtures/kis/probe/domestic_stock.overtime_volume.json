@@ -1,0 +1,74 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20235",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "",
+  "fid_input_price_2": "",
+  "fid_rank_sort_cls_code": "0",
+  "fid_trgt_cls_code": "",
+  "fid_trgt_exls_cls_code": "",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output1": {
+   "ovtm_untp_exch_vol": "0",
+   "ovtm_untp_exch_tr_pbmn": "0",
+   "ovtm_untp_kosdaq_vol": "0",
+   "ovtm_untp_kosdaq_tr_pbmn": "0"
+  },
+  "output2": [
+   {
+    "stck_shrn_iscd": "000020",
+    "hts_kor_isnm": "동화약품",
+    "ovtm_untp_prpr": "0",
+    "ovtm_untp_prdy_vrss": "0",
+    "ovtm_untp_prdy_vrss_sign": "0",
+    "ovtm_untp_prdy_ctrt": "0.00",
+    "ovtm_untp_seln_rsqn": "0",
+    "ovtm_untp_shnu_rsqn": "0",
+    "ovtm_untp_vol": "0",
+    "ovtm_vrss_acml_vol_rlim": "0.00",
+    "stck_prpr": "5220",
+    "acml_vol": "36443",
+    "bidp": "5190",
+    "askp": "5200"
+   },
+   {
+    "stck_shrn_iscd": "000040",
+    "hts_kor_isnm": "다이나맥",
+    "ovtm_untp_prpr": "0",
+    "ovtm_untp_prdy_vrss": "0",
+    "ovtm_untp_prdy_vrss_sign": "0",
+    "ovtm_untp_prdy_ctrt": "0.00",
+    "ovtm_untp_seln_rsqn": "0",
+    "ovtm_untp_shnu_rsqn": "0",
+    "ovtm_untp_vol": "0",
+    "ovtm_vrss_acml_vol_rlim": "0.00",
+    "stck_prpr": "1330",
+    "acml_vol": "26491",
+    "bidp": "1316",
+    "askp": "1330"
+   },
+   {
+    "stck_shrn_iscd": "000050",
+    "hts_kor_isnm": "경방",
+    "ovtm_untp_prpr": "0",
+    "ovtm_untp_prdy_vrss": "0",
+    "ovtm_untp_prdy_vrss_sign": "0",
+    "ovtm_untp_prdy_ctrt": "0.00",
+    "ovtm_untp_seln_rsqn": "0",
+    "ovtm_untp_shnu_rsqn": "0",
+    "ovtm_untp_vol": "0",
+    "ovtm_vrss_acml_vol_rlim": "0.00",
+    "stck_prpr": "8210",
+    "acml_vol": "11982",
+    "bidp": "8080",
+    "askp": "8210"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output": [
+   {
+    "bsop_hour": "195957",
+    "stck_prpr": "186800",
+    "prdy_vrss": "4400",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.41",
+    "acml_vol": "25017294",
+    "whol_smtn_seln_vol": "4862793",
+    "whol_smtn_shnu_vol": "12405533",
+    "whol_smtn_ntby_qty": "7542740",
+    "whol_smtn_seln_tr_pbmn": "911556726500",
+    "whol_smtn_shnu_tr_pbmn": "2323363913550",
+    "whol_smtn_ntby_tr_pbmn": "1411807187050",
+    "whol_ntby_vol_icdc": "0",
+    "whol_ntby_tr_pbmn_icdc": "0"
+   },
+   {
+    "bsop_hour": "195923",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25010967",
+    "whol_smtn_seln_vol": "4862793",
+    "whol_smtn_shnu_vol": "12405533",
+    "whol_smtn_ntby_qty": "7542740",
+    "whol_smtn_seln_tr_pbmn": "911556726500",
+    "whol_smtn_shnu_tr_pbmn": "2323363913550",
+    "whol_smtn_ntby_tr_pbmn": "1411807187050",
+    "whol_ntby_vol_icdc": "0",
+    "whol_ntby_tr_pbmn_icdc": "0"
+   },
+   {
+    "bsop_hour": "195745",
+    "stck_prpr": "186800",
+    "prdy_vrss": "4400",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.41",
+    "acml_vol": "24995527",
+    "whol_smtn_seln_vol": "4862793",
+    "whol_smtn_shnu_vol": "12405533",
+    "whol_smtn_ntby_qty": "7542740",
+    "whol_smtn_seln_tr_pbmn": "911556726500",
+    "whol_smtn_shnu_tr_pbmn": "2323363913550",
+    "whol_smtn_ntby_tr_pbmn": "1411807187050",
+    "whol_ntby_vol_icdc": "-131",
+    "whol_ntby_tr_pbmn_icdc": "-24470800"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

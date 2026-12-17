@@ -1,0 +1,64 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "U",
+  "fid_cond_scr_div_code": "11175",
+  "fid_input_iscd": "0000",
+  "fid_mkop_cls_code": "1",
+  "fid_mrkt_cls_code": "0"
+ },
+ "body": {
+  "output1": {
+   "bstp_nmix_prpr": "0.00",
+   "bstp_nmix_prdy_vrss": "0.00",
+   "prdy_ctrt": "0.00",
+   "acml_vol": "0",
+   "ascn_issu_cnt": "0",
+   "down_issu_cnt": "0",
+   "stnr_issu_cnt": "0"
+  },
+  "output2": [
+   {
+    "bstp_cls_code": "0001",
+    "hts_kor_isnm": "종합",
+    "bstp_nmix_prpr": "5419.05",
+    "bstp_nmix_prdy_vrss": "158.17",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "3.01",
+    "acml_vol": "1928",
+    "nmix_sdpr": "5260.88",
+    "ascn_issu_cnt": "539",
+    "stnr_issu_cnt": "112",
+    "down_issu_cnt": "158"
+   },
+   {
+    "bstp_cls_code": "2001",
+    "hts_kor_isnm": "KOSPI200",
+    "bstp_nmix_prpr": "835.97",
+    "bstp_nmix_prdy_vrss": "27.24",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "3.37",
+    "acml_vol": "771",
+    "nmix_sdpr": "808.73",
+    "ascn_issu_cnt": "142",
+    "stnr_issu_cnt": "19",
+    "down_issu_cnt": "40"
+   },
+   {
+    "bstp_cls_code": "4001",
+    "hts_kor_isnm": "KRX100",
+    "bstp_nmix_prpr": "13402.69",
+    "bstp_nmix_prdy_vrss": "404.49",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "3.11",
+    "acml_vol": "676",
+    "nmix_sdpr": "12998.20",
+    "ascn_issu_cnt": "80",
+    "stnr_issu_cnt": "7",
+    "down_issu_cnt": "13"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

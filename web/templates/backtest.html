@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 백테스트</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    .me-1 { margin-right: 0.25rem; }
+    .me-2 { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link active">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title"><i class="bi bi-graph-up me-2"></i>백테스트</h1>
+      <p class="page-sub" id="page-sub-desc">트레이딩 전략의 과거 성과를 시뮬레이션합니다</p>
+    </div>
+  </div>
+
+  <!-- ── 설정 + 요약 2단 ──────────────────────────────────── -->
+  <div class="bt-layout">
+
+    <!-- 좌: 설정 패널 -->
+    <div class="panel config-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(41,121,255,0.1);color:var(--accent-soft)">
+            <i class="bi bi-sliders"></i>
+          </div>
+          실행 설정
+        </div>
+      </div>
+      <div class="panel-body" style="padding:20px">
+
+        <div class="form-group">
+          <label class="form-label" for="start-date">시작일</label>
+          <input type="date" id="start-date" class="form-input-dark" value="2024-01-01">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="end-date">종료일</label>
+          <input type="date" id="end-date" class="form-input-dark" value="2024-12-31">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="strategy-select">빠른 선택</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-preset" onclick="setPreset(3)">3개월</button>
+            <button class="btn btn-ghost btn-preset" onclick="setPreset(6)">6개월</button>
+            <button class="btn btn-ghost btn-preset" onclick="setPreset(12)">1년</button>
+            <button class="btn btn-ghost btn-preset" onclick="setPreset(24)">2년</button>
+          </div>
+        </div>
+
+        <!-- 전략 선택 -->
+        <div class="form-group" style="margin-top:4px">
+          <label class="form-label" for="strategy-select">전략 선택</label>
+          <select id="strategy-select" class="form-select-dark" onchange="onStrategyChange()"
+            style="width:100%;padding:8px 12px;border-radius:var(--radius-md)">
+            <option value="">로딩 중...</option>
+          </select>
+        </div>
+
+        <!-- 전략 파라미터 표시 (동적) -->
+        <div class="form-group" style="margin-top:4px">
+          <label class="form-label">전략 파라미터</label>
+          <div class="strategy-info">
+            <div class="strategy-item">
+              <span class="strategy-label">목표가</span>
+              <span class="strategy-val" id="sp-target" style="color:var(--bull)">—</span>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-label">손절가</span>
+              <span class="strategy-val" id="sp-stop" style="color:var(--bear)">—</span>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-label">최대 선정 종목</span>
+              <span class="strategy-val" id="sp-count">—</span>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-label">그룹 연동 청산</span>
+              <span class="strategy-val" style="color:var(--green)">활성</span>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-label">수수료</span>
+              <span class="strategy-val">0.015%</span>
+            </div>
+            <div class="strategy-item">
+              <span class="strategy-label">세금 (매도)</span>
+              <span class="strategy-val">0.2%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:16px">
+          <label class="toggle-wrap" for="bt-dry-run">
+            <input type="checkbox" id="bt-dry-run" checked>
+            <div class="toggle-track"></div>
+            <span>Dry-run (DB 저장 안 함)</span>
+          </label>
+        </div>
+
+        <div style="margin-top:20px">
+          <button class="btn btn-primary" id="bt-run-btn" onclick="runBacktest()"
+            style="width:100%;justify-content:center;padding:11px;font-size:13px">
+            <i class="bi bi-play-fill me-1"></i>백테스트 실행
+          </button>
+        </div>
+
+        <!-- 상태 -->
+        <div id="bt-status-box" style="display:none;margin-top:16px;
+             background:var(--bg-surface);border:1px solid var(--border);
+             border-radius:var(--radius-md);padding:12px">
+          <div class="bt-status-line">
+            <div class="spinner" id="bt-spinner"></div>
+            <span id="bt-status-msg" style="font-size:12px">실행 중...</span>
+          </div>
+          <div class="elapsed-time" id="bt-elapsed"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 우: 요약 stat 카드 + 에쿼티 커브 -->
+    <div class="summary-area">
+      <div class="stat-grid" style="grid-template-columns:repeat(2,1fr)">
+
+        <div class="stat-card accent-blue">
+          <div class="stat-label"><i class="stat-icon bi bi-list-check"></i>총 거래</div>
+          <div class="stat-value" id="bt-total" style="color:var(--accent-soft)">—</div>
+          <div class="stat-sub" id="bt-groups">그룹 수</div>
+          <div class="stat-bg-icon">📊</div>
+        </div>
+
+        <div class="stat-card accent-green">
+          <div class="stat-label"><i class="stat-icon bi bi-trophy-fill"></i>승률</div>
+          <div class="stat-value" id="bt-winrate" style="color:var(--green)">—</div>
+          <div class="stat-sub" id="bt-wins-losses">— 승 / — 패</div>
+          <div class="stat-bg-icon">🏆</div>
+        </div>
+
+        <div class="stat-card accent-yellow">
+          <div class="stat-label"><i class="stat-icon bi bi-percent"></i>평균 수익률</div>
+          <div class="stat-value" id="bt-avg-pnl" style="color:var(--yellow)">—</div>
+          <div class="stat-sub">거래당 평균</div>
+          <div class="stat-bg-icon">📈</div>
+        </div>
+
+        <div class="stat-card accent-red">
+          <div class="stat-label"><i class="stat-icon bi bi-arrow-down-circle-fill"></i>최대 낙폭</div>
+          <div class="stat-value" id="bt-mdd" style="color:var(--bull)">—</div>
+          <div class="stat-sub">MDD (1주 기준)</div>
+          <div class="stat-bg-icon">📉</div>
+        </div>
+
+      </div>
+
+      <!-- 에쿼티 커브 -->
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="icon" style="background:rgba(41,121,255,0.1);color:var(--accent-soft)">
+              <i class="bi bi-graph-up-arrow"></i>
+            </div>
+            누적 손익 커브
+          </div>
+          <span class="badge" id="bt-period-badge"
+            style="background:rgba(41,121,255,0.1);color:var(--accent-soft);border:1px solid rgba(41,121,255,0.2)">
+          </span>
+        </div>
+        <div class="panel-body" style="padding:16px 20px">
+          <div id="chart-placeholder" style="height:220px;display:flex;align-items:center;
+               justify-content:center;color:var(--text-muted);font-size:13px">
+            <div style="text-align:center">
+              <div style="font-size:32px;opacity:0.3;margin-bottom:8px">📈</div>
+              <div>백테스트 실행 후 차트가 표시됩니다</div>
+            </div>
+          </div>
+          <canvas id="equity-chart" style="display:none"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 청산 유형 + 수익/손실 TOP ──────────────────────────── -->
+  <div class="content-grid" id="bt-charts-row"
+    style="display:none;grid-template-columns:1fr 2fr;margin-bottom:16px">
+
+    <!-- 청산 유형 도넛 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(123,97,255,0.1);color:var(--purple-soft)">
+            <i class="bi bi-pie-chart-fill"></i>
+          </div>
+          청산 유형 분포
+        </div>
+      </div>
+      <div class="panel-body" style="padding:20px;display:flex;justify-content:center;align-items:center">
+        <div style="width:220px">
+          <canvas id="exit-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 수익/손실 TOP 10 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(0,200,83,0.1);color:var(--green-soft)">
+            <i class="bi bi-star-fill"></i>
+          </div>
+          수익 / 손실 상위 거래
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary btn-preset" id="btn-top-gain" onclick="showTopTrades('gain')">
+            <i class="bi bi-arrow-up-short"></i>수익 TOP
+          </button>
+          <button class="btn btn-ghost btn-preset" id="btn-top-loss" onclick="showTopTrades('loss')">
+            <i class="bi bi-arrow-down-short"></i>손실 TOP
+          </button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="table-scroll" style="max-height:260px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>매수일</th>
+                <th>종목코드</th>
+                <th class="text-right">매수가</th>
+                <th class="text-right">청산가</th>
+                <th class="text-right">수익률</th>
+                <th>청산유형</th>
+              </tr>
+            </thead>
+            <tbody id="top-trades-body">
+              <tr><td colspan="6">
+                <div class="empty-state" style="padding:24px">
+                  <div class="empty-icon">🌟</div>
+                  <div class="empty-title">결과 없음</div>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 전체 거래 내역 ──────────────────────────────────────── -->
+  <!-- 지난 실행 비교 — 결과가 메모리에만 있던 시절엔 재시작하면 사라지고
+       전략끼리 견줄 방법도 없었다. 요약은 DB 에 남으므로 여기서 비교한다. -->
+  <p class="section-title"><i class="bi bi-clock-history me-1"></i>지난 백테스트 실행</p>
+  <div class="panel" style="margin-bottom:22px">
+    <div class="panel-body" style="padding:0">
+      <div class="table-scroll" style="max-height:300px">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>실행 시각</th>
+              <th>전략</th>
+              <th>기간</th>
+              <th class="text-center">거래</th>
+              <th class="text-center">승률</th>
+              <th class="text-right">거래당</th>
+              <th class="text-right">순손익</th>
+              <th class="text-right">최대낙폭</th>
+            </tr>
+          </thead>
+          <tbody id="bt-runs-body">
+            <tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted)">
+              불러오는 중...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title"><i class="bi bi-table me-1"></i>전체 거래 내역</p>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">
+        <div class="icon" style="background:rgba(123,97,255,0.1);color:var(--purple-soft)">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        거래 목록
+        <span class="badge" id="bt-trade-count"
+          style="background:rgba(123,97,255,0.1);color:var(--purple-soft);border:1px solid rgba(123,97,255,0.2);margin-left:4px">
+          0
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="exit-filter" aria-label="청산 유형으로 거래 걸러보기" class="form-select-dark" style="width:130px" onchange="filterTrades()">
+          <option value="">전체 유형</option>
+          <option value="TARGET">목표가</option>
+          <option value="TARGET_GAP">갭업 목표</option>
+          <option value="STOP">손절</option>
+          <option value="STOP_GAP">갭다운 손절</option>
+          <option value="GROUP_SELL">그룹 청산</option>
+          <option value="CLOSE">시간 청산</option>
+        </select>
+        <button class="btn btn-ghost btn-icon" onclick="exportCSV()" title="CSV 다운로드">
+          <i class="bi bi-download"></i>
+        </button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="table-scroll" style="max-height:520px">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>매수일</th>
+              <th>청산일</th>
+              <th>종목코드</th>
+              <th>종목명</th>
+              <th>시장</th>
+              <th class="text-right">매수가</th>
+              <th class="text-right">청산가</th>
+              <th class="text-right">수익률</th>
+              <th class="text-right">손익(원)</th>
+              <th>청산유형</th>
+              <th class="text-center">점수</th>
+            </tr>
+          </thead>
+          <tbody id="bt-trades-body">
+            <tr><td colspan="11">
+              <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <div class="empty-title">백테스트를 실행하면 거래 내역이 표시됩니다</div>
+                <div class="empty-sub">좌측 설정에서 기간을 선택하고 실행하세요</div>
+              </div>
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-content -->
+
+<div id="toast-container"></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="/static/backtest.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+ "params": {
+  "fid_aply_rang_prc_1": "0",
+  "fid_aply_rang_prc_2": "0",
+  "fid_aply_rang_vol": "0",
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20186",
+  "fid_div_cls_code": "0",
+  "fid_input_date_1": "20250613",
+  "fid_input_date_2": "20250614",
+  "fid_input_iscd": "0000",
+  "fid_rank_sort_cls_code": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0"
+ },
+ "body": {
+  "output": [],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

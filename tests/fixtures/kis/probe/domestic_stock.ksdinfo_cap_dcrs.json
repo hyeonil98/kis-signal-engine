@@ -1,0 +1,37 @@
+{
+ "params": {
+  "cts": "",
+  "f_dt": "20250101",
+  "sht_cd": "",
+  "t_dt": "20250131"
+ },
+ "body": {
+  "output1": [
+   {
+    "record_date": "20250121",
+    "sht_cd": "322620",
+    "isin_name": "현대기공",
+    "stk_kind": "보통",
+    "reduce_cap_type": "",
+    "reduce_cap_rate": "1.00",
+    "comp_way": "곱하기",
+    "td_stop_dt": "",
+    "list_dt": ""
+   },
+   {
+    "record_date": "20250120",
+    "sht_cd": "043090",
+    "isin_name": "더 테크놀로지",
+    "stk_kind": "보통",
+    "reduce_cap_type": "무상감자",
+    "reduce_cap_rate": "0.17",
+    "comp_way": "곱하기",
+    "td_stop_dt": "2025/01/17 ~ 2025/02/09",
+    "list_dt": "2025/02/10"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

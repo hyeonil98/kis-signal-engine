@@ -1,0 +1,49 @@
+{
+ "params": {
+  "fid_blng_cls_code": "0",
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "11173",
+  "fid_input_iscd": "0001",
+  "fid_rank_sort_cls_code": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_shrn_iscd": "000020",
+    "hts_kor_isnm": "동화약품",
+    "stck_prpr": "5190",
+    "prdy_vrss": "-30",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "-0.57",
+    "sdpr_vrss_prpr": "10",
+    "sdpr_vrss_prpr_rate": "0.19",
+    "cntg_vol": "609"
+   },
+   {
+    "stck_shrn_iscd": "000040",
+    "hts_kor_isnm": "다이나맥",
+    "stck_prpr": "1330",
+    "prdy_vrss": "32",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.47",
+    "sdpr_vrss_prpr": "27",
+    "sdpr_vrss_prpr_rate": "2.07",
+    "cntg_vol": "655"
+   },
+   {
+    "stck_shrn_iscd": "000050",
+    "hts_kor_isnm": "경방",
+    "stck_prpr": "8220",
+    "prdy_vrss": "60",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.74",
+    "sdpr_vrss_prpr": "80",
+    "sdpr_vrss_prpr_rate": "0.98",
+    "cntg_vol": "2937"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

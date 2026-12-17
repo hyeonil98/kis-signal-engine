@@ -1,0 +1,38 @@
+{
+ "params": {
+  "bass_dt": "20250630"
+ },
+ "body": {
+  "ctx_area_nk": "20250723            ",
+  "ctx_area_fk": "20250630            ",
+  "output": [
+   {
+    "bass_dt": "20250630",
+    "wday_dvsn_cd": "02",
+    "bzdy_yn": "Y",
+    "tr_day_yn": "Y",
+    "opnd_yn": "Y",
+    "sttl_day_yn": "Y"
+   },
+   {
+    "bass_dt": "20250701",
+    "wday_dvsn_cd": "03",
+    "bzdy_yn": "Y",
+    "tr_day_yn": "Y",
+    "opnd_yn": "Y",
+    "sttl_day_yn": "Y"
+   },
+   {
+    "bass_dt": "20250702",
+    "wday_dvsn_cd": "04",
+    "bzdy_yn": "Y",
+    "tr_day_yn": "Y",
+    "opnd_yn": "Y",
+    "sttl_day_yn": "Y"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "KIOK0500",
+  "msg1": "조회가 계속됩니다..다음버튼을 Click 하십시오.                                   "
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_mrkt_cls_code": "K",
+  "fid_sctn_cls_code": "",
+  "fid_input_iscd": "",
+  "fid_cond_mrkt_div_code1": "",
+  "fid_input_hour_1": ""
+ },
+ "body": {
+  "output": [
+   {
+    "bsop_hour": "200500",
+    "arbt_smtn_seln_tr_pbmn": "178363",
+    "arbt_smtn_shnu_tr_pbmn": "1139009",
+    "nabt_smtn_seln_tr_pbmn": "7360102",
+    "nabt_smtn_shnu_tr_pbmn": "8243412",
+    "arbt_smtn_ntby_tr_pbmn": "960646",
+    "nabt_smtn_ntby_tr_pbmn": "883310",
+    "whol_smtn_ntby_tr_pbmn": "1843956",
+    "bstp_nmix_prpr": "",
+    "bstp_nmix_prdy_vrss": "",
+    "prdy_vrss_sign": ""
+   },
+   {
+    "bsop_hour": "200400",
+    "arbt_smtn_seln_tr_pbmn": "178363",
+    "arbt_smtn_shnu_tr_pbmn": "1139009",
+    "nabt_smtn_seln_tr_pbmn": "7360102",
+    "nabt_smtn_shnu_tr_pbmn": "8243412",
+    "arbt_smtn_ntby_tr_pbmn": "960646",
+    "nabt_smtn_ntby_tr_pbmn": "883310",
+    "whol_smtn_ntby_tr_pbmn": "1843956",
+    "bstp_nmix_prpr": "",
+    "bstp_nmix_prdy_vrss": "",
+    "prdy_vrss_sign": ""
+   },
+   {
+    "bsop_hour": "200300",
+    "arbt_smtn_seln_tr_pbmn": "178363",
+    "arbt_smtn_shnu_tr_pbmn": "1139009",
+    "nabt_smtn_seln_tr_pbmn": "7360102",
+    "nabt_smtn_shnu_tr_pbmn": "8243412",
+    "arbt_smtn_ntby_tr_pbmn": "960646",
+    "nabt_smtn_ntby_tr_pbmn": "883310",
+    "whol_smtn_ntby_tr_pbmn": "1843956",
+    "bstp_nmix_prpr": "",
+    "bstp_nmix_prdy_vrss": "",
+    "prdy_vrss_sign": ""
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

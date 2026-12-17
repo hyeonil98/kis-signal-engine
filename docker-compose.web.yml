@@ -1,0 +1,86 @@
+services:
+
+  trading-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trading-web
+    restart: unless-stopped
+
+    # 호스트의 배포 계정 uid 로 돌린다. 기본값(root)으로 두면 컨테이너가
+    # 만든 토큰 캐시·로그 파일이 root 소유가 되어, 같은 파일을 쓰는 호스트 cron 배치가
+    # 덮어쓰지 못한다. 아래 KIS 캐시 공유가 한쪽 방향으로만 동작하게 된다.
+    user: "1002:1002"
+
+    # ── 포트 ──────────────────────────────────────────────────
+    ports:
+      - "${WEB_PORT:-18081}:18081"
+
+    # ── 환경변수 ──────────────────────────────────────────────
+    env_file:
+      - .env
+
+    environment:
+      # 컨테이너 기본값은 UTC 다. 그대로 두면 웹에서 돌린 배치는 UTC 로,
+      # 호스트 cron 이 돌린 배치는 KST 로 **같은 tb_batch_run_log 에** 9시간
+      # 어긋나게 쌓인다. 이력 화면이 두 시간축을 한 표에 섞어 보여 주게 된다.
+      # (base 이미지에 tzdata 가 이미 들어 있어 이 값만으로 맞는다)
+      - TZ=Asia/Seoul
+      # kis_client 는 KIS 접근토큰을 `Path.home()/KIS/config/KIS{날짜}/` 에 캐시한다.
+      # HOME 을 호스트 계정 홈으로 맞추고 그 디렉터리를 그대로 물려야(아래 volumes)
+      # 웹과 호스트 cron 배치가 **같은 토큰 한 벌**을 쓴다. 따로 쓰면 서로 재발급해
+      # 상대방 토큰을 무효화한다 — KIS 는 앱당 토큰이 하나다.
+      # compose 를 배포 계정으로 실행하면 ${HOME} 이 그 계정 홈이 된다.
+      - HOME=${HOME}
+
+    # ── 볼륨 (로그 & 다운로드 파일 영속화) ──────────────────────
+    #
+    # batch_scripts/ · trading_scripts/ 는 Dockerfile 이 이미지에 넣지 않는다
+    # (.dockerignore 에서 제외 — "웹서버에 불필요"). 그런데 /batch 화면은
+    # batch_scripts.run_batch 를 import 해서 배치를 돌리고, 전략 화면은
+    # trading_scripts.strategies 를 읽는다. 넣지 않으면 그 두 화면이 조용히 죽는다.
+    #
+    # 이미지에 COPY 하지 않고 **볼륨으로 물리는** 이유: batch_scripts/ 안에는
+    # KIS 접근토큰(access_token.json)과 cron 이 매일 새로 받는 종목 마스터
+    # (files/*.mst)가 들어 있다. 이미지에 구워 버리면 컨테이너와 cron 이 각자
+    # 다른 토큰·다른 마스터를 들고 갈라진다. 볼륨이면 호스트의 한 벌을 같이 쓴다.
+    volumes:
+      - ./logs:/app/logs
+      - ./files:/app/files
+      - ./batch_scripts:/app/batch_scripts
+      - ./trading_scripts:/app/trading_scripts
+      # web · db_utils · common_utils 는 Dockerfile 이 이미지에 COPY 한다. 그대로 두면
+      # **소스를 배포해도 컨테이너는 옛 코드를 계속 쓴다.** 실제로 그렇게 당했다:
+      # db_info.py 의 SQL 버그를 고쳐 서버에 올렸는데 컨테이너는 이미지 안 옛 파일을
+      # 읽어, 웹에서 띄운 배치가 25분 동안 헛돌았다(에러도 안 났다 — 옛 코드가 조용히
+      # 실패하는 버그였으니까). 이 프로젝트의 배포는 rsync+재시작이므로, 컨테이너도
+      # **배포된 소스를 그대로 읽게** 맞춘다. 이미지는 런타임과 의존성만 제공한다.
+      - ./web:/app/web
+      - ./db_utils:/app/db_utils
+      - ./common_utils:/app/common_utils
+      # kis_api 도 같은 이유로 붙인다. 없으면 /api/kis/* 가 503 "패키지 미탑재" 를
+      # 내는데, 컨테이너 기동은 멀쩡해서 그 화면만 조용히 죽는다 —
+      # batch_scripts 가 Dockerfile 에 빠졌을 때와 똑같은 유형이다.
+      - ./kis_api:/app/kis_api
+      # KIS 접근토큰 캐시 — 호스트 cron 배치와 공유한다 (위 HOME 설명 참고)
+      - ${HOME}/KIS:${HOME}/KIS
+
+    # ── 호스트 네트워크 접근 (DB: 사내 LAN) ───────────
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # ── 헬스체크 ──────────────────────────────────────────────
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:18081/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    # ── 로깅 (컨테이너 로그 최대 100MB) ──────────────────────
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "2"

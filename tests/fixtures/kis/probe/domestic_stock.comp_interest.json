@@ -1,0 +1,69 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "I",
+  "fid_cond_scr_div_code": "20702",
+  "fid_div_cls_code": "1",
+  "fid_div_cls_code1": ""
+ },
+ "body": {
+  "output1": [
+   {
+    "bcdt_code": "Y0201",
+    "hts_kor_isnm": "미국 30년T-BOND",
+    "bond_mnrt_prpr": "5.3100",
+    "prdy_vrss_sign": "5",
+    "bond_mnrt_prdy_vrss": "-0.0700",
+    "prdy_ctrt": "-1.30",
+    "stck_bsop_date": "20261209"
+   },
+   {
+    "bcdt_code": "Y0202",
+    "hts_kor_isnm": "미국 10년T-NOTE 수익률",
+    "bond_mnrt_prpr": "4.9200",
+    "prdy_vrss_sign": "5",
+    "bond_mnrt_prdy_vrss": "-0.0900",
+    "prdy_ctrt": "-1.80",
+    "stck_bsop_date": "20261209"
+   },
+   {
+    "bcdt_code": "Y0203",
+    "hts_kor_isnm": "미국 1년T-BILL",
+    "bond_mnrt_prpr": "4.7000",
+    "prdy_vrss_sign": "5",
+    "bond_mnrt_prdy_vrss": "-0.0100",
+    "prdy_ctrt": "-0.21",
+    "stck_bsop_date": "20261209"
+   }
+  ],
+  "output2": [
+   {
+    "bcdt_code": "Y0101",
+    "hts_kor_isnm": "Y0109",
+    "bond_mnrt_prpr": "Y0117",
+    "prdy_vrss_sign": "국고채 30년",
+    "bond_mnrt_prdy_vrss": "3.8910",
+    "bstp_nmix_prdy_ctrt": "5",
+    "stck_bsop_date": "-0.0830"
+   },
+   {
+    "bcdt_code": "Y0103",
+    "hts_kor_isnm": "Y0111",
+    "bond_mnrt_prpr": "Y0199",
+    "prdy_vrss_sign": "CD AAA 3개월(13주)",
+    "bond_mnrt_prdy_vrss": "220.2896",
+    "bstp_nmix_prdy_ctrt": "2"
+   },
+   {
+    "bcdt_code": "Y0104",
+    "hts_kor_isnm": "Y0112",
+    "bond_mnrt_prpr": "C D (91��)",
+    "prdy_vrss_sign": "3.4200",
+    "bond_mnrt_prdy_vrss": "2",
+    "bstp_nmix_prdy_ctrt": "0.0100"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

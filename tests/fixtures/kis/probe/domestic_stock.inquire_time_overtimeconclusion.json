@@ -1,0 +1,33 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_hour_cls_code": "1",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output1": {
+   "ovtm_untp_prpr": "0",
+   "ovtm_untp_prdy_vrss": "0",
+   "ovtm_untp_prdy_vrss_sign": "0",
+   "ovtm_untp_prdy_ctrt": "0.00",
+   "ovtm_untp_vol": "0",
+   "ovtm_untp_tr_pbmn": "0",
+   "ovtm_untp_mxpr": "0",
+   "ovtm_untp_llam": "0",
+   "ovtm_untp_oprc": "0",
+   "ovtm_untp_hgpr": "0",
+   "ovtm_untp_lwpr": "0",
+   "ovtm_untp_antc_cnpr": "0",
+   "ovtm_untp_antc_cntg_vrss": "0",
+   "ovtm_untp_antc_cntg_vrss_sign": "0",
+   "ovtm_untp_antc_cntg_ctrt": "0.00",
+   "ovtm_untp_antc_vol": "0",
+   "uplm_sign": "1",
+   "lslm_sign": "4"
+  },
+  "output2": [],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

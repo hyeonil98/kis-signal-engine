@@ -1,0 +1,52 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "16441",
+  "fid_input_iscd": "0000",
+  "fid_rank_sort_cls_code": "0",
+  "fid_rank_sort_cls_code_2": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_shrn_iscd": "005930",
+    "hts_kor_isnm": "삼성전자",
+    "glob_ntsl_qty": "2111359",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25155133",
+    "glob_total_seln_qty": "1171094",
+    "glob_total_shnu_qty": "3282453"
+   },
+   {
+    "stck_shrn_iscd": "006400",
+    "hts_kor_isnm": "삼성SDI",
+    "glob_ntsl_qty": "352607",
+    "stck_prpr": "473000",
+    "prdy_vrss": "10000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.16",
+    "acml_vol": "949647",
+    "glob_total_seln_qty": "1754",
+    "glob_total_shnu_qty": "354361"
+   },
+   {
+    "stck_shrn_iscd": "066570",
+    "hts_kor_isnm": "LG전자",
+    "glob_ntsl_qty": "574484",
+    "stck_prpr": "153100",
+    "prdy_vrss": "4100",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.75",
+    "acml_vol": "1663045",
+    "glob_total_seln_qty": "0",
+    "glob_total_shnu_qty": "574484"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

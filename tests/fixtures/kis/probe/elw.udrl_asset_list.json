@@ -1,0 +1,38 @@
+{
+ "params": {
+  "fid_cond_scr_div_code": "11541",
+  "fid_input_iscd": "00000",
+  "fid_rank_sort_cls_code": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "unas_shrn_iscd": "2001",
+    "unas_isnm": "KOSPI200",
+    "unas_prpr": "823.90",
+    "unas_prdy_vrss": "15.17",
+    "unas_prdy_vrss_sign": "2",
+    "unas_prdy_ctrt": "1.88"
+   },
+   {
+    "unas_shrn_iscd": "000990",
+    "unas_isnm": "DB하이텍",
+    "unas_prpr": "79900.00",
+    "unas_prdy_vrss": "3300.00",
+    "unas_prdy_vrss_sign": "2",
+    "unas_prdy_ctrt": "4.31"
+   },
+   {
+    "unas_shrn_iscd": "009540",
+    "unas_isnm": "HD한국조선해양",
+    "unas_prpr": "253500.00",
+    "unas_prdy_vrss": "-1500.00",
+    "unas_prdy_vrss_sign": "5",
+    "unas_prdy_ctrt": "-0.59"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

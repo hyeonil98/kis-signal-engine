@@ -1,0 +1,35 @@
+{
+ "params": {
+  "inqr_sqn_dvsn": "01",
+  "natn_cd": "840",
+  "pdno": "AMD"
+ },
+ "body": {
+  "ctx_area_fk100": "AMD!^!^!^840!^01                                                                                    ",
+  "ctx_area_nk100": "                                                                                                    ",
+  "output1": [
+   {
+    "pdno": "AMD",
+    "ovrs_item_name": "AMD",
+    "loan_rt": "50.00000000",
+    "mgge_mntn_rt": "170.00000000",
+    "mgge_ensu_rt": "170.00000000",
+    "loan_exec_psbl_yn": "Y",
+    "erlm_dt": "20221230",
+    "tr_mket_name": "나스닥",
+    "crcy_cd": "USD",
+    "natn_kor_name": "미국",
+    "ovrs_excg_cd": "NASD",
+    "mgge_evlu_objt_yn": "Y",
+    "erlm_hour": "161223"
+   }
+  ],
+  "output2": {
+   "loan_psbl_item_num": "381",
+   "mgge_psbl_item_num": "387"
+  },
+  "rt_cd": "0",
+  "msg_cd": "KIOK0460",
+  "msg1": "조회 되었습니다. (마지막 자료)                                                  "
+ }
+}

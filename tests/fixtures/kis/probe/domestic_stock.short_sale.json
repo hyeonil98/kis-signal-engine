@@ -1,0 +1,72 @@
+{
+ "params": {
+  "fid_aply_rang_prc_1": "0",
+  "fid_aply_rang_prc_2": "1000000",
+  "fid_aply_rang_vol": "",
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20482",
+  "fid_input_cnt_1": "0",
+  "fid_input_iscd": "0000",
+  "fid_period_div_code": "D",
+  "fid_trgt_cls_code": "",
+  "fid_trgt_exls_cls_code": ""
+ },
+ "body": {
+  "output": [
+   {
+    "mksc_shrn_iscd": "010170",
+    "hts_kor_isnm": "대한광통신",
+    "stck_prpr": "16770",
+    "prdy_vrss": "1400",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "9.11",
+    "acml_vol": "32468905",
+    "acml_tr_pbmn": "538148144935",
+    "ssts_cntg_qty": "1080078",
+    "ssts_vol_rlim": "3.33",
+    "ssts_tr_pbmn": "18187062570",
+    "ssts_tr_pbmn_rlim": "3.38",
+    "stnd_date1": "20261210",
+    "stnd_date2": "20261210",
+    "avrg_prc": "16838"
+   },
+   {
+    "mksc_shrn_iscd": "005930",
+    "hts_kor_isnm": "삼성전자",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25155133",
+    "acml_tr_pbmn": "4713305237000",
+    "ssts_cntg_qty": "1042757",
+    "ssts_vol_rlim": "4.15",
+    "ssts_tr_pbmn": "195240760850",
+    "ssts_tr_pbmn_rlim": "4.14",
+    "stnd_date1": "0",
+    "stnd_date2": "0",
+    "avrg_prc": "187235"
+   },
+   {
+    "mksc_shrn_iscd": "015760",
+    "hts_kor_isnm": "한국전력",
+    "stck_prpr": "27200",
+    "prdy_vrss": "400",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "1.49",
+    "acml_vol": "3037311",
+    "acml_tr_pbmn": "82518146750",
+    "ssts_cntg_qty": "585820",
+    "ssts_vol_rlim": "19.29",
+    "ssts_tr_pbmn": "15963391850",
+    "ssts_tr_pbmn_rlim": "19.35",
+    "stnd_date1": "0",
+    "stnd_date2": "0",
+    "avrg_prc": "27249"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

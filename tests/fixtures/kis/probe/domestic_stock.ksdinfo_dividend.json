@@ -1,0 +1,62 @@
+{
+ "params": {
+  "cts": "",
+  "f_dt": "20250101",
+  "gb1": "0",
+  "high_gb": "",
+  "sht_cd": "",
+  "t_dt": "20250131"
+ },
+ "body": {
+  "output1": [
+   {
+    "record_date": "20250131",
+    "sht_cd": "0000D0",
+    "isin_name": "미래에셋TIGERNVDA-UST커버드콜증권상장지",
+    "divi_kind": "",
+    "face_val": "0",
+    "per_sto_divi_amt": "101",
+    "divi_rate": "1.01",
+    "stk_divi_rate": "0.00",
+    "divi_pay_dt": "2025/02/04",
+    "stk_div_pay_dt": "",
+    "odd_pay_dt": "",
+    "stk_kind": "보통",
+    "high_divi_gb": ""
+   },
+   {
+    "record_date": "20250131",
+    "sht_cd": "0005A0",
+    "isin_name": "삼성KODEX 미국S&P500데일리커버드콜OTM증",
+    "divi_kind": "",
+    "face_val": "0",
+    "per_sto_divi_amt": "114",
+    "divi_rate": "1.14",
+    "stk_divi_rate": "0.00",
+    "divi_pay_dt": "2025/02/04",
+    "stk_div_pay_dt": "",
+    "odd_pay_dt": "",
+    "stk_kind": "보통",
+    "high_divi_gb": ""
+   },
+   {
+    "record_date": "20250131",
+    "sht_cd": "015020",
+    "isin_name": "이스타코",
+    "divi_kind": "결산",
+    "face_val": "500",
+    "per_sto_divi_amt": "0",
+    "divi_rate": "0.00",
+    "stk_divi_rate": "0.00",
+    "divi_pay_dt": "",
+    "stk_div_pay_dt": "",
+    "odd_pay_dt": "",
+    "stk_kind": "보통",
+    "high_divi_gb": ""
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

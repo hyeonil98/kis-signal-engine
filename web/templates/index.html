@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 모니터링</title>
+
+  <!-- 테마 flash 방지: 로드 즉시 적용 -->
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="shortcut icon" href="/static/favicon.svg">
+
+  <!-- Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- 메인 스타일 -->
+  <link rel="stylesheet" href="/static/style.css?v=3">
+
+  <style>
+    .me-1 { margin-right: 0.25rem; }
+    .me-2 { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<!-- 배경 격자 -->
+<div class="grid-bg"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <!-- 좌측: 브랜드 + 내비 링크 -->
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link active">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+
+  <!-- 우측 컨트롤 -->
+  <div class="nav-right">
+    <!-- 마켓 클락 -->
+    <div class="market-clock">
+      <span class="market-status closed" id="market-status">장마감</span>
+      <span class="clock-time" id="clock">--:--:--</span>
+    </div>
+    <!-- 마지막 업데이트 -->
+    <span class="update-time"><i class="bi bi-arrow-repeat me-1"></i><span id="last-update-time">-</span></span>
+    <!-- WS 상태 -->
+    <div class="ws-pill connecting" id="ws-pill">
+      <div class="ws-dot"></div>
+      <span id="ws-text">연결 중</span>
+    </div>
+    <!-- 테마 토글 -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     메인 콘텐츠
+═══════════════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <!-- ── 스탯 카드 4개 ── -->
+  <div class="stat-grid">
+
+    <!-- 전략 상태 -->
+    <div class="stat-card accent-blue">
+      <div class="stat-label">
+        <i class="stat-icon bi bi-activity"></i>전략 상태
+      </div>
+      <div class="stat-value">
+        <div class="status-indicator">
+          <div class="status-dot stopped" id="status-dot"></div>
+          <span id="status-text">중지</span>
+        </div>
+      </div>
+      <div class="stat-sub" id="stat-env-text">-</div>
+      <div class="stat-bg-icon">⚡</div>
+    </div>
+
+    <!-- 오늘 신호 -->
+    <div class="stat-card accent-yellow">
+      <div class="stat-label">
+        <i class="stat-icon bi bi-bell-fill"></i>오늘 신호
+      </div>
+      <div class="stat-value count-up" id="stat-signals" style="color:var(--yellow)">0</div>
+      <div class="stat-sub">종목 선정됨</div>
+      <div class="stat-bg-icon">📡</div>
+    </div>
+
+    <!-- 보유 포지션 -->
+    <div class="stat-card accent-blue">
+      <div class="stat-label">
+        <i class="stat-icon bi bi-briefcase-fill"></i>보유 포지션
+      </div>
+      <div class="stat-value count-up" id="stat-positions" style="color:var(--accent-soft)">0</div>
+      <div class="stat-sub">매수 대기 포함</div>
+      <div class="stat-bg-icon">💼</div>
+    </div>
+
+    <!-- 오늘 손익 -->
+    <div class="stat-card" id="pnl-card">
+      <div class="stat-label">
+        <i class="stat-icon bi bi-graph-up-arrow"></i>오늘 손익
+      </div>
+      <div class="stat-value" id="stat-pnl" style="color:var(--text-muted)">-</div>
+      <div class="stat-sub" id="stat-pnl-sub">확정 수익률</div>
+      <div class="stat-bg-icon">💹</div>
+    </div>
+
+  </div>
+
+  <!-- ── 전략 타임라인 ── -->
+  <p class="section-title"><i class="bi bi-calendar3-week me-1"></i>오늘의 매매 스케줄</p>
+  <div class="timeline-bar" id="timeline-bar">
+
+    <div class="timeline-step">
+      <div class="step-node" id="step-scan">📡</div>
+      <div class="step-info">
+        <div class="step-time">14:50</div>
+        <div class="step-desc">후보 스캔</div>
+      </div>
+    </div>
+
+    <div class="timeline-step">
+      <div class="step-node" id="step-buy">💰</div>
+      <div class="step-info">
+        <div class="step-time">15:10</div>
+        <div class="step-desc">종가 매수</div>
+      </div>
+    </div>
+
+    <div class="timeline-step">
+      <div class="step-node" id="step-monitor">👀</div>
+      <div class="step-info">
+        <div class="step-time">15:10~</div>
+        <div class="step-desc">손익 모니터링</div>
+      </div>
+    </div>
+
+    <div class="timeline-step">
+      <div class="step-node" id="step-sell">📤</div>
+      <div class="step-info">
+        <div class="step-time">목표/손절</div>
+        <div class="step-desc">+10% / -3%</div>
+      </div>
+    </div>
+
+    <div class="timeline-step">
+      <div class="step-node" id="step-close">🔒</div>
+      <div class="step-info" style="padding-right:0">
+        <div class="step-time">15:20</div>
+        <div class="step-desc">강제 청산</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 전략 컨트롤 ── -->
+  <p class="section-title"><i class="bi bi-sliders me-1"></i>전략 제어</p>
+  <div class="control-panel">
+    <!-- 실매매는 trading-agent 의 전략 실행기가 한다 (2026-12-17). 이 화면은 보기만 한다. -->
+    <span class="text-muted" style="font-size:.85rem">
+      <i class="bi bi-info-circle me-1"></i>실매매는 trading-agent 에서 실행합니다
+      (<code>python -m agent.cli strategy run</code>). 후보는 14:45 배치(picks)가 고릅니다.
+    </span>
+
+    <div class="control-divider"></div>
+
+    <!-- 새로고침 -->
+    <button class="btn btn-ghost" onclick="refreshAll()">
+      <i class="bi bi-arrow-clockwise"></i>새로고침
+    </button>
+    <button class="btn btn-ghost" onclick="loadSignals()">
+      <i class="bi bi-radar"></i>신호 스캔
+    </button>
+  </div>
+
+  <!-- ── 신호 + 포지션 (2단 그리드) ── -->
+  <div class="content-grid">
+
+    <!-- 오늘의 매수 신호 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(255,214,0,0.1);color:var(--yellow)">
+            <i class="bi bi-bell-fill"></i>
+          </div>
+          오늘의 매수 신호
+          <span class="badge" id="signal-count-badge"
+            style="background:rgba(255,214,0,0.1);color:var(--yellow);border:1px solid rgba(255,214,0,0.2);margin-left:4px">
+            0
+          </span>
+        </div>
+        <button class="btn btn-ghost btn-icon" onclick="loadSignals()" title="새로고침">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>종목명</th>
+                <th>시장</th>
+                <th class="text-right">기준가</th>
+                <th class="text-right">목표가</th>
+                <th class="text-right">손절가</th>
+                <th class="text-right">RSI</th>
+                <th class="text-right">거래량비</th>
+                <th>점수</th>
+                <th>신호</th>
+              </tr>
+            </thead>
+            <tbody id="signals-body">
+              <tr>
+                <td colspan="9">
+                  <div class="empty-state">
+                    <div class="empty-icon">📡</div>
+                    <div class="empty-title">스캔 대기 중</div>
+                    <div class="empty-sub">14:50에 자동 스캔됩니다</div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 보유 포지션 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(41,121,255,0.1);color:var(--accent-soft)">
+            <i class="bi bi-briefcase-fill"></i>
+          </div>
+          보유 포지션
+          <span class="badge badge-status-ordered" id="position-count-badge"
+            style="margin-left:4px">0</span>
+        </div>
+        <button class="btn btn-ghost btn-icon" onclick="loadPositions()" title="새로고침">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="position-cards" id="positions-body">
+          <div class="empty-state">
+            <div class="empty-icon">💼</div>
+            <div class="empty-title">보유 포지션 없음</div>
+            <div class="empty-sub">15:10에 매수 주문이 실행됩니다</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 로그 뷰어 + 거래 이력 ── -->
+  <div class="content-grid" style="margin-bottom:16px">
+
+    <!-- 실시간 로그 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(0,200,83,0.1);color:var(--green-soft)">
+            <i class="bi bi-terminal-fill"></i>
+          </div>
+          실시간 로그
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="log-level-filter" aria-label="로그 레벨 필터" class="form-select-dark" onchange="loadLogs()" style="width:90px">
+            <option value="">전체</option>
+            <option value="DEBUG">DEBUG</option>
+            <option value="INFO">INFO</option>
+            <option value="WARNING">WARNING</option>
+            <option value="ERROR">ERROR</option>
+          </select>
+          <label class="toggle-wrap" for="log-auto-scroll" style="font-size:11px">
+            <input type="checkbox" id="log-auto-scroll" checked>
+            <div class="toggle-track"></div>
+            <span>자동 스크롤</span>
+          </label>
+          <button class="btn btn-ghost btn-icon" onclick="loadLogs()" title="새로고침">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+          <button class="btn btn-ghost btn-icon" onclick="clearLogView()" title="화면 지우기">
+            <i class="bi bi-trash3"></i>
+          </button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="log-viewer" style="
+          font-family: 'JetBrains Mono','Consolas','Courier New',monospace;
+          font-size: 11.5px;
+          line-height: 1.6;
+          height: 340px;
+          overflow-y: auto;
+          padding: 12px 16px;
+          background: #070c14;
+          color: #c9d1d9;
+        ">
+          <span style="color:var(--text-muted)">로그를 불러오는 중...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 로그 파일 목록 -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="icon" style="background:rgba(123,97,255,0.1);color:var(--purple-soft)">
+            <i class="bi bi-folder2-open"></i>
+          </div>
+          로그 파일
+        </div>
+        <button class="btn btn-ghost btn-icon" onclick="loadLogFiles()" title="새로고침">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="table-scroll" style="max-height:340px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>파일명</th>
+                <th class="text-right">크기</th>
+                <th>수정일시</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="log-files-body">
+              <tr><td colspan="4">
+                <div class="empty-state">
+                  <div class="empty-icon">📁</div>
+                  <div class="empty-title">로그 파일 없음</div>
+                </div>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── 거래 이력 ── -->
+  <!-- 데이터 신선도 — 표가 조용히 멈추는 걸 여기서 알아챈다.
+       2026-09에 일봉이 5개월 반 멈춰 있었는데 배치는 매일 OK 였고 볼 곳이 없었다. -->
+  <p class="section-title"><i class="bi bi-database-check me-1"></i>데이터 신선도
+     <span class="badge" id="dh-overall" style="margin-left:6px">확인 중</span></p>
+  <div class="panel" style="margin-bottom:22px">
+    <div class="panel-body" style="padding:0">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>데이터</th>
+              <th>최신 거래일</th>
+              <th class="text-center">지연</th>
+              <th class="text-center">커버리지</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody id="data-health-body">
+            <tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-muted)">
+              불러오는 중...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title"><i class="bi bi-clock-history me-1"></i>최근 거래 이력</p>
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">
+        <div class="icon" style="background:rgba(123,97,255,0.1);color:var(--purple-soft)">
+          <i class="bi bi-clock-history"></i>
+        </div>
+        거래 이력
+      </div>
+      <button class="btn btn-ghost btn-icon" onclick="loadTrades()" title="새로고침">
+        <i class="bi bi-arrow-clockwise"></i>
+      </button>
+    </div>
+    <div class="panel-body">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>종목명</th>
+              <th>시장</th>
+              <th class="text-right">매수가</th>
+              <th class="text-right">체결가</th>
+              <th class="text-right">수익률</th>
+              <th class="text-right">손익(원)</th>
+              <th>청산 사유</th>
+              <th class="text-center">점수</th>
+            </tr>
+          </thead>
+          <tbody id="trades-body">
+            <tr>
+              <td colspan="9">
+                <div class="empty-state">
+                  <div class="empty-icon">📋</div>
+                  <div class="empty-title">거래 내역 없음</div>
+                  <div class="empty-sub">매매가 체결되면 여기에 표시됩니다</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-content -->
+
+<!-- 토스트 컨테이너 -->
+<div id="toast-container"></div>
+
+<!-- 스크립트 -->
+<script src="/static/main.js"></script>
+</body>
+</html>

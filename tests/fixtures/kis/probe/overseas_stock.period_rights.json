@@ -1,0 +1,83 @@
+{
+ "params": {
+  "inqr_dvsn_cd": "02",
+  "inqr_end_dt": "20240417",
+  "inqr_strt_dt": "20240417",
+  "rght_type_cd": "%%"
+ },
+ "body": {
+  "ctx_area_nk50": "                                                  ",
+  "ctx_area_fk50": "%%!^02!^20240417!^20240417!^!^                    ",
+  "output": [
+   {
+    "bass_dt": "20240418",
+    "rght_type_cd": "03",
+    "pdno": "000661",
+    "prdt_name": "[000661]CHANGCHUN HIGH-TECH INDUSTRY (GROUP",
+    "prdt_type_cd": "552",
+    "std_pdno": "CNE0000007J8",
+    "acpl_bass_dt": "20240417",
+    "sbsc_strt_dt": "",
+    "sbsc_end_dt": "",
+    "cash_alct_rt": "450.0000000000",
+    "stck_alct_rt": "0.000000000000",
+    "crcy_cd": "CNY",
+    "crcy_cd2": "",
+    "crcy_cd3": "",
+    "crcy_cd4": "",
+    "alct_frcr_unpr": "4.50000",
+    "stkp_dvdn_frcr_amt2": "0.00000",
+    "stkp_dvdn_frcr_amt3": "0.00000",
+    "stkp_dvdn_frcr_amt4": "0.00000",
+    "dfnt_yn": "Y"
+   },
+   {
+    "bass_dt": "20240418",
+    "rght_type_cd": "03",
+    "pdno": "2020",
+    "prdt_name": "[2020 NO]2020 BULKERS LTD",
+    "prdt_type_cd": "525",
+    "std_pdno": "BMG9156K1018",
+    "acpl_bass_dt": "20240417",
+    "sbsc_strt_dt": "",
+    "sbsc_end_dt": "",
+    "cash_alct_rt": "1964.5970000000",
+    "stck_alct_rt": "0.000000000000",
+    "crcy_cd": "NOK",
+    "crcy_cd2": "",
+    "crcy_cd3": "",
+    "crcy_cd4": "",
+    "alct_frcr_unpr": "19.64597",
+    "stkp_dvdn_frcr_amt2": "0.00000",
+    "stkp_dvdn_frcr_amt3": "0.00000",
+    "stkp_dvdn_frcr_amt4": "0.00000",
+    "dfnt_yn": "Y"
+   },
+   {
+    "bass_dt": "20240418",
+    "rght_type_cd": "03",
+    "pdno": "AIR",
+    "prdt_name": "AIRBUS GROUP NV",
+    "prdt_type_cd": "542",
+    "std_pdno": "NL0000235190",
+    "acpl_bass_dt": "20240417",
+    "sbsc_strt_dt": "",
+    "sbsc_end_dt": "",
+    "cash_alct_rt": "180.0000000000",
+    "stck_alct_rt": "0.000000000000",
+    "crcy_cd": "EUR",
+    "crcy_cd2": "",
+    "crcy_cd3": "",
+    "crcy_cd4": "",
+    "alct_frcr_unpr": "1.80000",
+    "stkp_dvdn_frcr_amt2": "0.00000",
+    "stkp_dvdn_frcr_amt3": "0.00000",
+    "stkp_dvdn_frcr_amt4": "0.00000",
+    "dfnt_yn": "Y"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "KIOK0460",
+  "msg1": "조회 되었습니다. (마지막 자료)                                                  "
+ }
+}

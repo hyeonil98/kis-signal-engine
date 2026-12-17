@@ -1,0 +1,69 @@
+{
+ "params": {
+  "fid_input_date_1": ""
+ },
+ "body": {
+  "output": [
+   {
+    "bsop_date": "20261209",
+    "bstp_nmix_prpr": "5260.88",
+    "bstp_nmix_prdy_vrss": "-67.53",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "98.73",
+    "hts_avls": "4312659992",
+    "cust_dpmn_amt": "903080",
+    "cust_dpmn_amt_prdy_vrss": "-10179",
+    "amt_tnrt": "21.53",
+    "uncl_amt": "9519",
+    "crdt_loan_rmnd": "249072",
+    "futs_tfam_amt": "307723",
+    "sttp_amt": "2955385",
+    "mxtp_amt": "465654",
+    "bntp_amt": "2215498",
+    "mmf_amt": "2811960",
+    "secu_lend_amt": "246249"
+   },
+   {
+    "bsop_date": "20261208",
+    "bstp_nmix_prpr": "5328.41",
+    "bstp_nmix_prdy_vrss": "104.47",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "102.00",
+    "hts_avls": "4368525464",
+    "cust_dpmn_amt": "913259",
+    "cust_dpmn_amt_prdy_vrss": "-10982",
+    "amt_tnrt": "23.82",
+    "uncl_amt": "9705",
+    "crdt_loan_rmnd": "248461",
+    "futs_tfam_amt": "306364",
+    "sttp_amt": "2970472",
+    "mxtp_amt": "466416",
+    "bntp_amt": "2213122",
+    "mmf_amt": "2926474",
+    "secu_lend_amt": "246289"
+   },
+   {
+    "bsop_date": "20261207",
+    "bstp_nmix_prpr": "5223.94",
+    "bstp_nmix_prdy_vrss": "-17.61",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "99.66",
+    "hts_avls": "4285165149",
+    "cust_dpmn_amt": "924240",
+    "cust_dpmn_amt_prdy_vrss": "8463",
+    "amt_tnrt": "24.74",
+    "uncl_amt": "8680",
+    "crdt_loan_rmnd": "246115",
+    "futs_tfam_amt": "310458",
+    "sttp_amt": "2956418",
+    "mxtp_amt": "466482",
+    "bntp_amt": "2213142",
+    "mmf_amt": "2952914",
+    "secu_lend_amt": "244386"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

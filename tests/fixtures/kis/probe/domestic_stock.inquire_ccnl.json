@@ -1,0 +1,40 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_cntg_hour": "195959",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "1",
+    "tday_rltv": "116.00",
+    "prdy_ctrt": "2.36"
+   },
+   {
+    "stck_cntg_hour": "195959",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "1",
+    "tday_rltv": "116.00",
+    "prdy_ctrt": "2.36"
+   },
+   {
+    "stck_cntg_hour": "195959",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "20",
+    "tday_rltv": "116.00",
+    "prdy_ctrt": "2.36"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

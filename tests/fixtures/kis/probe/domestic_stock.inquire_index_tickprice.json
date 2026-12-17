@@ -1,0 +1,43 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "U",
+  "fid_input_iscd": "0001"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_cntg_hour": "999999",
+    "bstp_nmix_prpr": "5351.09",
+    "bstp_nmix_prdy_vrss": "90.21",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "1.71",
+    "acml_tr_pbmn": "20652144",
+    "acml_vol": "260332",
+    "cntg_vol": "10577"
+   },
+   {
+    "stck_cntg_hour": "888888",
+    "bstp_nmix_prpr": "5351.09",
+    "bstp_nmix_prdy_vrss": "90.21",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "1.71",
+    "acml_tr_pbmn": "19859063",
+    "acml_vol": "249755",
+    "cntg_vol": "215"
+   },
+   {
+    "stck_cntg_hour": "153240",
+    "bstp_nmix_prpr": "5351.13",
+    "bstp_nmix_prdy_vrss": "90.25",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_ctrt": "1.72",
+    "acml_tr_pbmn": "19846563",
+    "acml_vol": "249540",
+    "cntg_vol": "645"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

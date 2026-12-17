@@ -1,0 +1,22 @@
+{
+ "params": {
+  "type": "1",
+  "user_id": "$2801700",
+  "inter_grp_code": "001",
+  "fid_etc_cls_code": "4",
+  "data_rank": "",
+  "inter_grp_name": "",
+  "hts_kor_isnm": "",
+  "cntg_cls_code": ""
+ },
+ "body": {
+  "output1": {
+   "data_rank": "0000000000",
+   "inter_grp_name": "0000000000000000000000000000000000000000"
+  },
+  "output2": [],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

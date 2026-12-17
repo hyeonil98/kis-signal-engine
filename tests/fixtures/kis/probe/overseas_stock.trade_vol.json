@@ -1,0 +1,79 @@
+{
+ "params": {
+  "excd": "HNX",
+  "nday": "0",
+  "vol_rang": "0",
+  "keyb": "",
+  "auth": "",
+  "prc1": "",
+  "prc2": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "0",
+   "stat": "15분지연",
+   "crec": "100",
+   "trec": "171",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DHNXSHS",
+    "excd": "HNX",
+    "symb": "SHS",
+    "name": "사이공하노이증권",
+    "last": "12300",
+    "sign": "5",
+    "diff": "200",
+    "rate": "-1.60",
+    "pask": "12300",
+    "pbid": "12200",
+    "tvol": "4767184",
+    "tamt": "58570971600",
+    "a_tvol": "4767184",
+    "rank": "1",
+    "ename": "SAIGON - HANOI SECURITIES JSC",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DHNXVTZ",
+    "excd": "HNX",
+    "symb": "VTZ",
+    "name": "VIET THANH PLASTIC TRADING AND MANU",
+    "last": "20300",
+    "sign": "3",
+    "diff": "0",
+    "rate": " 0.00",
+    "pask": "20300",
+    "pbid": "20200",
+    "tvol": "4715007",
+    "tamt": "87342318800",
+    "a_tvol": "4715007",
+    "rank": "2",
+    "ename": "VIET THANH PLASTIC TRADING AND MANU",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DHNXPVS",
+    "excd": "HNX",
+    "symb": "PVS",
+    "name": "PV기술서비스",
+    "last": "27500",
+    "sign": "2",
+    "diff": "700",
+    "rate": "+2.61",
+    "pask": "27500",
+    "pbid": "27400",
+    "tvol": "3306205",
+    "tamt": "89886644400",
+    "a_tvol": "3306205",
+    "rank": "3",
+    "ename": "PETROVIETNAM TECHNICAL SERVICES CP",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

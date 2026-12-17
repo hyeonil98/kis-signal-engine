@@ -1,0 +1,60 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20176",
+  "fid_div_cls_code": "0",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "",
+  "fid_input_price_2": "",
+  "fid_rank_sort_cls_code": "1",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output": [
+   {
+    "stck_shrn_iscd": "252670",
+    "data_rank": "1",
+    "hts_kor_isnm": "KODEX 200선물인버스2X",
+    "stck_prpr": "103",
+    "prdy_vrss": "-3",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "-2.83",
+    "ovtm_total_askp_rsqn": "34297131",
+    "ovtm_total_bidp_rsqn": "0",
+    "mkob_otcp_vol": "1207057",
+    "mkfa_otcp_vol": "14797950"
+   },
+   {
+    "stck_shrn_iscd": "264850",
+    "data_rank": "2",
+    "hts_kor_isnm": "이랜시스",
+    "stck_prpr": "7200",
+    "prdy_vrss": "10",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.14",
+    "ovtm_total_askp_rsqn": "994",
+    "ovtm_total_bidp_rsqn": "0",
+    "mkob_otcp_vol": "40943",
+    "mkfa_otcp_vol": "9587"
+   },
+   {
+    "stck_shrn_iscd": "004540",
+    "data_rank": "3",
+    "hts_kor_isnm": "깨끗한나라",
+    "stck_prpr": "1773",
+    "prdy_vrss": "56",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "3.26",
+    "ovtm_total_askp_rsqn": "1927",
+    "ovtm_total_bidp_rsqn": "0",
+    "mkob_otcp_vol": "39331",
+    "mkfa_otcp_vol": "3572"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

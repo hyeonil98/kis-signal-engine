@@ -1,0 +1,92 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_input_date_1": "20240301",
+  "fid_input_date_2": "20240328",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output1": {
+   "stck_prpr": "186700",
+   "prdy_vrss": "4300",
+   "prdy_vrss_sign": "2",
+   "prdy_ctrt": "2.36",
+   "acml_vol": "25155133",
+   "prdy_vol": "11748076"
+  },
+  "output2": [
+   {
+    "stck_bsop_date": "20240328",
+    "stck_clpr": "80800",
+    "prdy_vrss": "1000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "1.25",
+    "acml_vol": "25084812",
+    "stnd_vol_smtn": "421235370",
+    "ssts_cntg_qty": "173300",
+    "ssts_vol_rlim": "0.69",
+    "acml_ssts_cntg_qty": "1341761",
+    "acml_ssts_cntg_qty_rlim": "0.32",
+    "acml_tr_pbmn": "2014951562108",
+    "stnd_tr_pbmn_smtn": "31986292003154",
+    "ssts_tr_pbmn": "13876864100",
+    "ssts_tr_pbmn_rlim": "0.69",
+    "acml_ssts_tr_pbmn": "103126883600",
+    "acml_ssts_tr_pbmn_rlim": "0.32",
+    "stck_oprc": "79400",
+    "stck_hgpr": "81000",
+    "stck_lwpr": "79200",
+    "avrg_prc": "80074"
+   },
+   {
+    "stck_bsop_date": "20240327",
+    "stck_clpr": "79800",
+    "prdy_vrss": "-100",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "-0.13",
+    "acml_vol": "17424595",
+    "stnd_vol_smtn": "396150558",
+    "ssts_cntg_qty": "106666",
+    "ssts_vol_rlim": "0.61",
+    "acml_ssts_cntg_qty": "1168461",
+    "acml_ssts_cntg_qty_rlim": "0.29",
+    "acml_tr_pbmn": "1387268449298",
+    "stnd_tr_pbmn_smtn": "29971340441046",
+    "ssts_tr_pbmn": "8496390600",
+    "ssts_tr_pbmn_rlim": "0.61",
+    "acml_ssts_tr_pbmn": "89250019500",
+    "acml_ssts_tr_pbmn_rlim": "0.30",
+    "stck_oprc": "79200",
+    "stck_hgpr": "80000",
+    "stck_lwpr": "79200",
+    "avrg_prc": "79654"
+   },
+   {
+    "stck_bsop_date": "20240326",
+    "stck_clpr": "79900",
+    "prdy_vrss": "1700",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.17",
+    "acml_vol": "30551494",
+    "stnd_vol_smtn": "378725963",
+    "ssts_cntg_qty": "202260",
+    "ssts_vol_rlim": "0.66",
+    "acml_ssts_cntg_qty": "1061795",
+    "acml_ssts_cntg_qty_rlim": "0.28",
+    "acml_tr_pbmn": "2435792962320",
+    "stnd_tr_pbmn_smtn": "28584071991748",
+    "ssts_tr_pbmn": "16115408600",
+    "ssts_tr_pbmn_rlim": "0.66",
+    "acml_ssts_tr_pbmn": "80753628900",
+    "acml_ssts_tr_pbmn_rlim": "0.28",
+    "stck_oprc": "79700",
+    "stck_hgpr": "80100",
+    "stck_lwpr": "79200",
+    "avrg_prc": "79676"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

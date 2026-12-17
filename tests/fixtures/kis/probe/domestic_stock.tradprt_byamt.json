@@ -1,0 +1,53 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "11119",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output": [
+   {
+    "prpr_name": "3백 이하",
+    "smtn_avrg_prpr": "187554",
+    "acml_vol": "534467",
+    "whol_ntby_qty_rate": "-0.50",
+    "ntby_cntg_csnu": "-20619",
+    "seln_cnqn_smtn": "329896",
+    "whol_seln_vol_rate": "1.32",
+    "seln_cntg_csnu": "80257",
+    "shnu_cnqn_smtn": "204571",
+    "whol_shun_vol_rate": "0.82",
+    "shnu_cntg_csnu": "59638"
+   },
+   {
+    "prpr_name": "5백 이하",
+    "smtn_avrg_prpr": "187647",
+    "acml_vol": "259118",
+    "whol_ntby_qty_rate": "-0.14",
+    "ntby_cntg_csnu": "-1731",
+    "seln_cnqn_smtn": "147424",
+    "whol_seln_vol_rate": "0.59",
+    "seln_cntg_csnu": "7108",
+    "shnu_cnqn_smtn": "111694",
+    "whol_shun_vol_rate": "0.45",
+    "shnu_cntg_csnu": "5377"
+   },
+   {
+    "prpr_name": "1천 이하",
+    "smtn_avrg_prpr": "187640",
+    "acml_vol": "643439",
+    "whol_ntby_qty_rate": "-0.28",
+    "ntby_cntg_csnu": "-2100",
+    "seln_cnqn_smtn": "356358",
+    "whol_seln_vol_rate": "1.42",
+    "seln_cntg_csnu": "9274",
+    "shnu_cnqn_smtn": "287081",
+    "whol_shun_vol_rate": "1.15",
+    "shnu_cntg_csnu": "7174"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

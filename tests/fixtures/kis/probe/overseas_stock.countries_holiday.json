@@ -1,0 +1,44 @@
+{
+ "params": {
+  "trad_dt": "20250131"
+ },
+ "body": {
+  "ctx_area_fk": "20250131            ",
+  "ctx_area_nk": "                    ",
+  "output": [
+   {
+    "prdt_type_cd": "512",
+    "tr_natn_cd": "840",
+    "tr_natn_name": "미국",
+    "natn_eng_abrv_cd": "US",
+    "tr_mket_cd": "01",
+    "tr_mket_name": "나스닥",
+    "acpl_sttl_dt": "20250203",
+    "dmst_sttl_dt": "20250204"
+   },
+   {
+    "prdt_type_cd": "513",
+    "tr_natn_cd": "840",
+    "tr_natn_name": "미국",
+    "natn_eng_abrv_cd": "US",
+    "tr_mket_cd": "02",
+    "tr_mket_name": "뉴욕거래소",
+    "acpl_sttl_dt": "20250203",
+    "dmst_sttl_dt": "20250204"
+   },
+   {
+    "prdt_type_cd": "515",
+    "tr_natn_cd": "392",
+    "tr_natn_name": "일본",
+    "natn_eng_abrv_cd": "JP",
+    "tr_mket_cd": "01",
+    "tr_mket_name": "일본",
+    "acpl_sttl_dt": "20250204",
+    "dmst_sttl_dt": "20250204"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "KIOK0460",
+  "msg1": "조회 되었습니다. (마지막 자료)                                                  "
+ }
+}

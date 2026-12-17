@@ -1,0 +1,59 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20174",
+  "fid_div_cls_code": "0",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "50000",
+  "fid_input_price_2": "1000000",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": "1000"
+ },
+ "body": {
+  "output": [
+   {
+    "mksc_shrn_iscd": "005930",
+    "data_rank": "1",
+    "hts_kor_isnm": "삼성전자",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25155133",
+    "lstn_stcn": "5846278608",
+    "stck_avls": "10915002",
+    "mrkt_whol_avls_rlim": "20.92"
+   },
+   {
+    "mksc_shrn_iscd": "005935",
+    "data_rank": "2",
+    "hts_kor_isnm": "삼성전자우",
+    "stck_prpr": "157800",
+    "prdy_vrss": "6200",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "4.09",
+    "acml_vol": "3810351",
+    "lstn_stcn": "802371203",
+    "stck_avls": "1266142",
+    "mrkt_whol_avls_rlim": "2.43"
+   },
+   {
+    "mksc_shrn_iscd": "402340",
+    "data_rank": "3",
+    "hts_kor_isnm": "SK스퀘어",
+    "stck_prpr": "740000",
+    "prdy_vrss": "3000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.41",
+    "acml_vol": "643941",
+    "lstn_stcn": "131923998",
+    "stck_avls": "976238",
+    "mrkt_whol_avls_rlim": "1.87"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "params": {
+  "excd": "NAS",
+  "nday": "0",
+  "vol_rang": "0",
+  "auth": "",
+  "keyb": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "crec": "100",
+   "trec": "4591",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DNASCCLO",
+    "excd": "NAS",
+    "symb": "CCLO",
+    "name": "CARBON COLLECTIVE LONG HORIZON CORE EQUITY ETF",
+    "last": "24.4200",
+    "sign": "5",
+    "diff": "0.6088",
+    "rate": "-2.43",
+    "pask": "24.3900",
+    "pbid": "24.3400",
+    "tvol": "742518",
+    "n_tvol": "9",
+    "n_rate": "+9999.99",
+    "rank": "1",
+    "ename": "CARBON COLLECTIVE LONG HORIZON CORE EQUITY ETF",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASYICC",
+    "excd": "NAS",
+    "symb": "YICC",
+    "name": "요크빌 인터내셔널 캐피털",
+    "last": "9.9000",
+    "sign": "2",
+    "diff": "0.0100",
+    "rate": "+0.10",
+    "pask": "9.9400",
+    "pbid": "9.8900",
+    "tvol": "200007",
+    "n_tvol": "6",
+    "n_rate": "+9999.99",
+    "rank": "2",
+    "ename": "YORKVILLE INTERNATIONAL CAPITAL COR",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASRNAQ",
+    "excd": "NAS",
+    "symb": "RNAQ",
+    "name": "레이니어 애퀴지션",
+    "last": "10.0700",
+    "sign": "2",
+    "diff": "0.0700",
+    "rate": "+0.70",
+    "pask": "10.0700",
+    "pbid": "10.0600",
+    "tvol": "197407",
+    "n_tvol": "6",
+    "n_rate": "+9999.99",
+    "rank": "3",
+    "ename": "RAINIER ACQUISITION CORPORATION",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

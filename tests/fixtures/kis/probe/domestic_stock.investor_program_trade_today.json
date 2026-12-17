@@ -1,0 +1,79 @@
+{
+ "params": {
+  "MRKT_DIV_CLS_CODE": "1",
+  "EXCH_DIV_CLS_CODE": "J"
+ },
+ "body": {
+  "output1": [
+   {
+    "invr_cls_code": "7100",
+    "invr_cls_name": "기 타",
+    "arbt_seln_qty": "0",
+    "arbt_shnu_qty": "0",
+    "arbt_ntby_qty": "0",
+    "arbt_seln_amt": "0",
+    "arbt_shnu_amt": "0",
+    "arbt_ntby_amt": "0",
+    "nabt_seln_qty": "33",
+    "nabt_shnu_qty": "29",
+    "nabt_ntby_qty": "-4",
+    "nabt_seln_amt": "1801",
+    "nabt_shnu_amt": "2649",
+    "nabt_ntby_amt": "847",
+    "all_seln_qty": "33",
+    "all_shnu_qty": "29",
+    "all_ntby_qty": "-4",
+    "all_seln_amt": "1801",
+    "all_shnu_amt": "2649",
+    "all_ntby_amt": "847"
+   },
+   {
+    "invr_cls_code": "6000",
+    "invr_cls_name": "연기금등",
+    "arbt_seln_qty": "968",
+    "arbt_shnu_qty": "968",
+    "arbt_ntby_qty": "0",
+    "arbt_seln_amt": "141030",
+    "arbt_shnu_amt": "140835",
+    "arbt_ntby_amt": "-195",
+    "nabt_seln_qty": "1351",
+    "nabt_shnu_qty": "1652",
+    "nabt_ntby_qty": "301",
+    "nabt_seln_amt": "55940",
+    "nabt_shnu_amt": "109366",
+    "nabt_ntby_amt": "53425",
+    "all_seln_qty": "2319",
+    "all_shnu_qty": "2620",
+    "all_ntby_qty": "301",
+    "all_seln_amt": "196971",
+    "all_shnu_amt": "250201",
+    "all_ntby_amt": "53230"
+   },
+   {
+    "invr_cls_code": "5000",
+    "invr_cls_name": "기타금융",
+    "arbt_seln_qty": "0",
+    "arbt_shnu_qty": "0",
+    "arbt_ntby_qty": "0",
+    "arbt_seln_amt": "0",
+    "arbt_shnu_amt": "0",
+    "arbt_ntby_amt": "0",
+    "nabt_seln_qty": "0",
+    "nabt_shnu_qty": "18",
+    "nabt_ntby_qty": "18",
+    "nabt_seln_amt": "33",
+    "nabt_shnu_amt": "2788",
+    "nabt_ntby_amt": "2754",
+    "all_seln_qty": "0",
+    "all_shnu_qty": "18",
+    "all_ntby_qty": "18",
+    "all_seln_amt": "33",
+    "all_shnu_amt": "2788",
+    "all_ntby_amt": "2754"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

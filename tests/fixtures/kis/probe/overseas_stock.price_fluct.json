@@ -1,0 +1,77 @@
+{
+ "params": {
+  "EXCD": "NAS",
+  "GUBN": "0",
+  "MIXN": "",
+  "VOL_RANG": "0",
+  "KEYB": "",
+  "AUTH": "",
+  "MINX": "0"
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DNASADSEW",
+    "excd": "NAS",
+    "symb": "ADSEW",
+    "knam": "애즈 텍 에너지 콜 워런트(2026-12-22)",
+    "last": "0.0307",
+    "sign": "5",
+    "diff": "0.0033",
+    "rate": "-9.71",
+    "tvol": "31773",
+    "pask": "0.0400",
+    "pbid": "0.0250",
+    "n_base": "0.0405",
+    "n_diff": "0.0098",
+    "n_rate": "-24.20",
+    "enam": "ADS TEC ENERGY PLC C/WTS (TO PUR COM) 22/12/2026",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASYSXT",
+    "excd": "NAS",
+    "symb": "YSXT",
+    "knam": "YSX 테크",
+    "last": "3.5300",
+    "sign": "2",
+    "diff": "3.0001",
+    "rate": "+566.16",
+    "tvol": "13932170",
+    "pask": "3.3500",
+    "pbid": "3.7500",
+    "n_base": "4.2800",
+    "n_diff": "0.7500",
+    "n_rate": "-17.52",
+    "enam": "YSX TECH CO  LTD",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASDAVEW",
+    "excd": "NAS",
+    "symb": "DAVEW",
+    "knam": "데이브 콜 워런트(2027-01-05)",
+    "last": "0.0131",
+    "sign": "5",
+    "diff": "0.0020",
+    "rate": "-13.25",
+    "tvol": "300",
+    "pask": "0.0166",
+    "pbid": "0.0112",
+    "n_base": "0.0150",
+    "n_diff": "0.0019",
+    "n_rate": "-12.67",
+    "enam": "DAVE INC C/WTS 05/01/2027 (TO PUR COM)",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "params": {
+  "pdno": "000660",
+  "prdt_type_cd": "300"
+ },
+ "body": {
+  "output": {
+   "pdno": "00000A000660",
+   "prdt_type_cd": "300",
+   "prdt_name": "에스케이하이닉스보통주",
+   "prdt_name120": "에스케이하이닉스보통주",
+   "prdt_abrv_name": "SK하이닉스",
+   "prdt_eng_name": "SK hynix",
+   "prdt_eng_name120": "SK hynix",
+   "prdt_eng_abrv_name": "SK hynix",
+   "std_pdno": "KR7000660001",
+   "shtn_pdno": "000660",
+   "prdt_sale_stat_cd": "",
+   "prdt_risk_grad_cd": "",
+   "prdt_clsf_cd": "101010",
+   "prdt_clsf_name": "주권",
+   "sale_strt_dt": "",
+   "sale_end_dt": "",
+   "wrap_asst_type_cd": "01",
+   "ivst_prdt_type_cd": "1010",
+   "ivst_prdt_type_cd_name": "주식",
+   "frst_erlm_dt": ""
+  },
+  "rt_cd": "0",
+  "msg_cd": "KIOK0530",
+  "msg1": "조회되었습니다                                                                  "
+ }
+}

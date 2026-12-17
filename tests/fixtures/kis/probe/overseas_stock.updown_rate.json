@@ -1,0 +1,81 @@
+{
+ "params": {
+  "excd": "SHS",
+  "nday": "0",
+  "gubn": "1",
+  "vol_rang": "0",
+  "auth": "",
+  "keyb": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "3",
+   "stat": "15분지연",
+   "crec": "100",
+   "trec": "2658",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DSHS688203",
+    "excd": "SHS",
+    "symb": "688203",
+    "name": "하이정바이오머티리얼",
+    "last": "20.740",
+    "sign": "1",
+    "diff": "3.460",
+    "rate": "+20.02",
+    "tvol": "22703862",
+    "pask": "0.000",
+    "pbid": "20.740",
+    "n_base": "17.280",
+    "n_diff": "3.460",
+    "n_rate": "+20.02",
+    "rank": "1",
+    "ename": "ZHEJIANG HISUN BIOMATERIALS CO LTD",
+    "e_ordyn": ""
+   },
+   {
+    "rsym": "DSHS688797",
+    "excd": "SHS",
+    "symb": "688797",
+    "name": "CHONGQING GENORI TECHNOLOGY CO LTD",
+    "last": "212.160",
+    "sign": "1",
+    "diff": "35.360",
+    "rate": "+20.00",
+    "tvol": "8582167",
+    "pask": "0.000",
+    "pbid": "212.160",
+    "n_base": "176.800",
+    "n_diff": "35.360",
+    "n_rate": "+20.00",
+    "rank": "2",
+    "ename": "CHONGQING GENORI TECHNOLOGY CO LTD",
+    "e_ordyn": ""
+   },
+   {
+    "rsym": "DSHS688651",
+    "excd": "SHS",
+    "symb": "688651",
+    "name": "WEBRAY TECH (BEIJING) CO LTD",
+    "last": "27.260",
+    "sign": "1",
+    "diff": "4.540",
+    "rate": "+19.98",
+    "tvol": "13978709",
+    "pask": "0.000",
+    "pbid": "27.260",
+    "n_base": "22.720",
+    "n_diff": "4.540",
+    "n_rate": "+19.98",
+    "rank": "3",
+    "ename": "WEBRAY TECH (BEIJING) CO LTD",
+    "e_ordyn": ""
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

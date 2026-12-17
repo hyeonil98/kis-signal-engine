@@ -1,0 +1,22 @@
+{
+ "params": {
+  "type": "1",
+  "fid_etc_cls_code": "00",
+  "user_id": "$2801700"
+ },
+ "body": {
+  "output2": [
+   {
+    "date": "20250827",
+    "trnm_hour": "012841",
+    "data_rank": "0000000001",
+    "inter_grp_code": "000",
+    "inter_grp_name": "기본그룹1",
+    "ask_cnt": "006"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

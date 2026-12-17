@@ -1,0 +1,35 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_input_iscd": "005930",
+  "fid_period_div_code": "D",
+  "fid_input_date_1": "",
+  "fid_input_date_2": ""
+ },
+ "body": {
+  "output1": {
+   "shnu_cnqn_smtn": "7295507",
+   "seln_cnqn_smtn": "6293035"
+  },
+  "output2": [
+   {
+    "stck_bsop_date": "20261210",
+    "total_seln_qty": "6293035",
+    "total_shnu_qty": "7295507"
+   },
+   {
+    "stck_bsop_date": "20261209",
+    "total_seln_qty": "4798836",
+    "total_shnu_qty": "5073084"
+   },
+   {
+    "stck_bsop_date": "20261208",
+    "total_seln_qty": "4800070",
+    "total_shnu_qty": "5022159"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

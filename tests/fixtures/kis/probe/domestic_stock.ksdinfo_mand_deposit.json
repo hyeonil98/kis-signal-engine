@@ -1,0 +1,39 @@
+{
+ "params": {
+  "cts": "",
+  "f_dt": "20250101",
+  "sht_cd": "",
+  "t_dt": "20250131"
+ },
+ "body": {
+  "output1": [
+   {
+    "sht_cd": "088800",
+    "isin_name": "에이스테크놀로지",
+    "stk_qty": "      364515",
+    "depo_date": "2025/01/31 ~ 2026/01/31",
+    "depo_reason": "모집매출",
+    "tot_issue_qty_per_rate": "48.28"
+   },
+   {
+    "sht_cd": "117670",
+    "isin_name": "알파홀딩스",
+    "stk_qty": "     9090910",
+    "depo_date": "2025/01/31 ~ 2026/01/31",
+    "depo_reason": "모집매출",
+    "tot_issue_qty_per_rate": "1738."
+   },
+   {
+    "sht_cd": "139990",
+    "isin_name": "아주스틸",
+    "stk_qty": "    11360000",
+    "depo_date": "2025/01/31 ~ 2026/01/31",
+    "depo_reason": "모집매출",
+    "tot_issue_qty_per_rate": "2931."
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

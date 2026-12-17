@@ -1,0 +1,66 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20172",
+  "fid_div_cls_code": "0",
+  "fid_input_iscd": "0001",
+  "fid_input_price_1": "50000",
+  "fid_input_price_2": "100000",
+  "fid_rank_sort_cls_code": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": "1000"
+ },
+ "body": {
+  "output": [
+   {
+    "mksc_shrn_iscd": "089860",
+    "data_rank": "1",
+    "hts_kor_isnm": "롯데렌탈",
+    "stck_prpr": "58300",
+    "prdy_vrss": "0",
+    "prdy_vrss_sign": "3",
+    "prdy_ctrt": "0.00",
+    "acml_vol": "511286",
+    "total_askp_rsqn": "9968",
+    "total_bidp_rsqn": "93502",
+    "total_ntsl_bidp_rsqn": "83534",
+    "shnu_rsqn_rate": "90.37",
+    "seln_rsqn_rate": "9.63"
+   },
+   {
+    "mksc_shrn_iscd": "011210",
+    "data_rank": "2",
+    "hts_kor_isnm": "현대위아",
+    "stck_prpr": "51900",
+    "prdy_vrss": "100",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.19",
+    "acml_vol": "167032",
+    "total_askp_rsqn": "907",
+    "total_bidp_rsqn": "6191",
+    "total_ntsl_bidp_rsqn": "5284",
+    "shnu_rsqn_rate": "87.22",
+    "seln_rsqn_rate": "12.78"
+   },
+   {
+    "mksc_shrn_iscd": "000100",
+    "data_rank": "3",
+    "hts_kor_isnm": "유한양행",
+    "stck_prpr": "79200",
+    "prdy_vrss": "0",
+    "prdy_vrss_sign": "3",
+    "prdy_ctrt": "0.00",
+    "acml_vol": "303941",
+    "total_askp_rsqn": "1180",
+    "total_bidp_rsqn": "6423",
+    "total_ntsl_bidp_rsqn": "5243",
+    "shnu_rsqn_rate": "84.48",
+    "seln_rsqn_rate": "15.52"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

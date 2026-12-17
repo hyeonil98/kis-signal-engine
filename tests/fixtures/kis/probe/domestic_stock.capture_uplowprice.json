@@ -1,0 +1,78 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "11300",
+  "fid_prc_cls_code": "0",
+  "fid_div_cls_code": "0",
+  "fid_input_iscd": "0000",
+  "fid_trgt_cls_code": "",
+  "fid_trgt_exls_cls_code": "",
+  "fid_input_price_1": "",
+  "fid_input_price_2": "",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output": [
+   {
+    "mksc_shrn_iscd": "004545",
+    "hts_kor_isnm": "깨끗한나라우",
+    "stck_prpr": "6370",
+    "prdy_vrss_sign": "1",
+    "prdy_vrss": "1465",
+    "prdy_ctrt": "29.87",
+    "acml_vol": "47464",
+    "total_askp_rsqn": "0",
+    "total_bidp_rsqn": "18385",
+    "askp_rsqn1": "0",
+    "bidp_rsqn1": "16529",
+    "prdy_vol": "29276",
+    "seln_cnqn": "0",
+    "shnu_cnqn": "0",
+    "stck_llam": "3435",
+    "stck_mxpr": "6370",
+    "prdy_vrss_vol_rate": "162.13"
+   },
+   {
+    "mksc_shrn_iscd": "066910",
+    "hts_kor_isnm": "손오공",
+    "stck_prpr": "1697",
+    "prdy_vrss_sign": "1",
+    "prdy_vrss": "391",
+    "prdy_ctrt": "29.94",
+    "acml_vol": "566803",
+    "total_askp_rsqn": "0",
+    "total_bidp_rsqn": "56445",
+    "askp_rsqn1": "0",
+    "bidp_rsqn1": "52236",
+    "prdy_vol": "36163",
+    "seln_cnqn": "125",
+    "shnu_cnqn": "0",
+    "stck_llam": "915",
+    "stck_mxpr": "1697",
+    "prdy_vrss_vol_rate": "1567.36"
+   },
+   {
+    "mksc_shrn_iscd": "126640",
+    "hts_kor_isnm": "화신정공",
+    "stck_prpr": "3450",
+    "prdy_vrss_sign": "1",
+    "prdy_vrss": "795",
+    "prdy_ctrt": "29.94",
+    "acml_vol": "7602910",
+    "total_askp_rsqn": "15162",
+    "total_bidp_rsqn": "34904",
+    "askp_rsqn1": "102",
+    "bidp_rsqn1": "300",
+    "prdy_vol": "1403147",
+    "seln_cnqn": "7911",
+    "shnu_cnqn": "0",
+    "stck_llam": "1860",
+    "stck_mxpr": "3450",
+    "prdy_vrss_vol_rate": "541.85"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

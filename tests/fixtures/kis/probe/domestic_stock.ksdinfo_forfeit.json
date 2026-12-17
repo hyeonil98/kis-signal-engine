@@ -1,0 +1,48 @@
+{
+ "params": {
+  "cts": "",
+  "f_dt": "20240101",
+  "sht_cd": "",
+  "t_dt": "20250617"
+ },
+ "body": {
+  "output1": [
+   {
+    "record_date": "20240311",
+    "sht_cd": "032800",
+    "isin_name": "판타지오",
+    "subscr_dt": "2024/04/18 ~ 2024/04/19",
+    "subscr_price": "000000205",
+    "subscr_stk_qty": "   112000000",
+    "refund_dt": "2024/04/23",
+    "list_dt": "2024/05/07",
+    "lead_mgr": "하이투자증권㈜(대표) 인"
+   },
+   {
+    "record_date": "20240311",
+    "sht_cd": "03280K",
+    "isin_name": "판타지오1우",
+    "subscr_dt": "2024/04/18 ~ 2024/04/19",
+    "subscr_price": "000000205",
+    "subscr_stk_qty": "   112000000",
+    "refund_dt": "2024/04/23",
+    "list_dt": "2024/05/07",
+    "lead_mgr": "하이투자증권㈜(대표) 인"
+   },
+   {
+    "record_date": "20240131",
+    "sht_cd": "001440",
+    "isin_name": "대한전선",
+    "subscr_dt": "2024/03/14 ~ 2024/03/15",
+    "subscr_price": "000007460",
+    "subscr_stk_qty": "    62000000",
+    "refund_dt": "2024/03/19",
+    "list_dt": "2024/04/02",
+    "lead_mgr": "케이비증권,미래에셋증권,"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

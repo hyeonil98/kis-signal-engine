@@ -1,0 +1,45 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "W",
+  "fid_hour_cls_code": "60",
+  "fid_input_iscd": "57LA50",
+  "fid_pw_data_incu_yn": "N"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_bsop_date": "20261210",
+    "stck_cntg_hour": "153000",
+    "stck_prpr": "0",
+    "elw_oprc": "0",
+    "elw_hgpr": "0",
+    "elw_lwpr": "0",
+    "hts_ints_vltl": "0.00",
+    "hist_vltl": ""
+   },
+   {
+    "stck_bsop_date": "20261210",
+    "stck_cntg_hour": "152900",
+    "stck_prpr": "0",
+    "elw_oprc": "0",
+    "elw_hgpr": "0",
+    "elw_lwpr": "0",
+    "hts_ints_vltl": "0.00",
+    "hist_vltl": ""
+   },
+   {
+    "stck_bsop_date": "20261210",
+    "stck_cntg_hour": "152800",
+    "stck_prpr": "0",
+    "elw_oprc": "0",
+    "elw_hgpr": "0",
+    "elw_lwpr": "0",
+    "hts_ints_vltl": "0.00",
+    "hist_vltl": ""
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

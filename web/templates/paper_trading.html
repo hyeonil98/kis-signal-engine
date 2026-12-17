@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 모의투자 시뮬레이션</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    /* ── 레이아웃 ── */
+    .pt-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .pt-layout { grid-template-columns: 1fr; } }
+
+    /* ── 사이드 패널 ── */
+    .side-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: sticky;
+      top: 72px;
+    }
+    .side-panel-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .5px; color: var(--text-muted); margin-bottom: 16px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .control-group { margin-bottom: 14px; }
+    .control-label {
+      font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; display: block;
+    }
+    .control-select, .control-input {
+      width: 100%; padding: 7px 10px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 12px;
+    }
+    .control-select:focus, .control-input:focus { outline: none; border-color: var(--accent); }
+
+    .run-btn {
+      width: 100%; padding: 10px;
+      background: var(--accent); border: none; border-radius: var(--radius-sm);
+      color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: opacity .15s; display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 4px;
+    }
+    .run-btn:hover { opacity: .85; }
+    .run-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    /* ── KIS 모의투자 설정 ── */
+    .kis-status-box {
+      margin-top: 18px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+    }
+    .kis-status-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .5px; color: var(--text-muted); margin-bottom: 10px;
+    }
+    .kis-status-row {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 5px; color: var(--text-secondary);
+    }
+    .dot-ok  { width: 7px; height: 7px; border-radius: 50%; background: var(--bull); flex-shrink: 0; }
+    .dot-err { width: 7px; height: 7px; border-radius: 50%; background: var(--orange-soft); flex-shrink: 0; }
+    .kis-guide {
+      margin-top: 10px; font-size: 10px; color: var(--text-muted); line-height: 1.6;
+    }
+    .kis-guide a { color: var(--accent); text-decoration: none; }
+    .kis-guide a:hover { text-decoration: underline; }
+
+    /* ── 요약 카드 ── */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } }
+    .sum-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .sum-label { font-size: 10px; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .3px; }
+    .sum-val { font-size: 20px; font-weight: 800; }
+    .sum-val.bull { color: var(--bull); }
+    .sum-val.bear { color: var(--bear); }
+    .sum-val.neutral { color: var(--text-primary); }
+    .sum-val.accent { color: var(--accent); }
+
+    /* ── 섹션 헤더 ── */
+    .sec-hdr {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 700; color: var(--text-secondary);
+      margin-bottom: 10px; margin-top: 18px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .sec-hdr:first-child { margin-top: 0; }
+    .sec-badge {
+      font-size: 10px; padding: 1px 7px; border-radius: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-muted); font-weight: 600;
+    }
+
+    /* ── 청산 유형 뱃지 ── */
+    .exit-TARGET, .exit-TARGET_GAP {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 1px 7px; border-radius: 8px;
+      background: rgba(255,59,48,.15); color: var(--bull);
+    }
+    .exit-STOP, .exit-STOP_GAP {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 1px 7px; border-radius: 8px;
+      background: rgba(41,121,255,.15); color: var(--bear);
+    }
+    .exit-CLOSE {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 1px 7px; border-radius: 8px;
+      background: rgba(120,130,150,.15); color: var(--text-muted);
+    }
+    .exit-GROUP_SELL {
+      display: inline-block; font-size: 10px; font-weight: 700;
+      padding: 1px 7px; border-radius: 8px;
+      background: rgba(255,152,0,.15); color: var(--orange-soft);
+    }
+
+    /* ── 수익률 셀 ── */
+    .pnl-pos { color: var(--bull); font-weight: 700; }
+    .pnl-neg { color: var(--bear); font-weight: 700; }
+    .pnl-zero { color: var(--text-muted); }
+
+    /* ── 스코어 바 ── */
+    .score-bar {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .score-bar-inner {
+      flex: 1; height: 4px; background: var(--bg-surface);
+      border-radius: 2px; overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%; background: var(--accent); border-radius: 2px;
+    }
+
+    /* ── 빈 상태 ── */
+    .empty-state {
+      text-align: center; padding: 60px 20px; color: var(--text-muted);
+    }
+    .empty-state i { font-size: 40px; display: block; margin-bottom: 10px; opacity: .3; }
+    .empty-state-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .empty-state-sub { font-size: 12px; }
+
+    /* ── 로딩 ── */
+    .spin { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── 전략 파라미터 뱃지 ── */
+    .param-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; padding: 2px 8px; border-radius: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-secondary); margin-right: 5px;
+    }
+    .param-badge b { color: var(--text-primary); }
+
+    /* ── 신호 배지 ── */
+    .sig-STRONG_BUY  { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(255,59,48,.2);color:var(--bull); }
+    .sig-BUY         { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(255,59,48,.1);color:var(--bull); }
+    .sig-SELL        { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(41,121,255,.1);color:var(--bear); }
+    .sig-STRONG_SELL { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(41,121,255,.2);color:var(--bear); }
+    .sig-null        { display:inline-flex;font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(120,130,150,.1);color:var(--text-muted); }
+
+    /* ── 후보 점수 배지 ── */
+    .score-chip {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      padding: 1px 7px; border-radius: 8px;
+      background: rgba(41,121,255,.13); color: var(--accent-soft);
+    }
+    .score-chip.high {
+      background: rgba(255,215,0,.13); color: #FFD600;
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link active">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <div class="page-header" style="margin-bottom:18px">
+    <div>
+      <h1 class="page-title"><i class="bi bi-play-circle-fill" style="margin-right:8px"></i>모의투자 시뮬레이션</h1>
+      <p class="page-sub">DB 기반 시뮬레이션으로 종가베팅 전략을 즉시 테스트합니다 — KIS 모의투자 계좌 없이도 실행 가능</p>
+    </div>
+  </div>
+
+  <div class="pt-layout">
+
+    <!-- ── 왼쪽 사이드패널 ── -->
+    <div class="side-panel">
+      <div class="side-panel-title"><i class="bi bi-sliders2"></i> 시뮬레이션 설정</div>
+
+      <div class="control-group">
+        <label class="control-label" for="sel-strategy">전략</label>
+        <select class="control-select" id="sel-strategy">
+          <option value="scoring">Scoring (복합 지표 점수)</option>
+          <option value="bb_volume">BB + Volume (볼린저밴드)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">기준 날짜 <span style="color:var(--text-muted);font-size:10px">(이 날 종가 매수 → 다음날 시뮬레이션)</span></label>
+        <select class="control-select" id="sel-date" aria-label="기준일 선택">
+          <option value="">불러오는 중...</option>
+        </select>
+      </div>
+
+      <button class="run-btn" id="run-btn" onclick="runSimulation()" disabled>
+        <i class="bi bi-play-fill"></i> 시뮬레이션 실행
+      </button>
+
+      <!-- KIS 모의투자 설정 상태 -->
+      <div class="kis-status-box">
+        <div class="kis-status-title"><i class="bi bi-key"></i> KIS 모의투자 연결</div>
+        <div id="kis-status-rows">
+          <div style="color:var(--text-muted);font-size:11px">확인 중...</div>
+        </div>
+        <div class="kis-guide" id="kis-guide" style="display:none">
+          <b>설정 방법:</b><br>
+          1. <a href="https://securities.koreainvestment.com" target="_blank">KIS 홈페이지</a>에서 모의투자 계좌 개설<br>
+          2. <a href="https://apiportal.koreainvestment.com" target="_blank">KIS Developers</a>에서 모의투자용 APP KEY / SECRET 발급<br>
+          3. <code>kis_devlp.yaml</code>에 아래 값 입력:<br>
+          <pre style="margin:4px 0;font-size:10px;color:var(--text-secondary)">paper_app: "발급받은 앱키"
+paper_sec: "앱 시크릿"
+my_paper_stock: "모의투자 계좌번호"</pre>
+          또는 환경변수에:<br>
+          <pre style="margin:4px 0;font-size:10px;color:var(--text-secondary)">TEST_APP_KEY=...
+TEST_SECRET_KEY=...
+TEST_ACCOUNT_NUMBER=...</pre>
+          설정 후 서버 재시작 → 모니터링 페이지에서 <b>env=paper</b>로 실전투자 가능
+        </div>
+      </div>
+    </div>
+
+    <!-- ── 오른쪽 결과 영역 ── -->
+    <div id="result-area">
+
+      <!-- 초기 빈 상태 -->
+      <div class="empty-state" id="empty-state">
+        <i class="bi bi-play-circle"></i>
+        <div class="empty-state-title">전략과 날짜를 선택하고 시뮬레이션을 실행하세요</div>
+        <div class="empty-state-sub">
+          선정 날짜 종가로 매수 → 다음 영업일 가격으로 청산 시뮬레이션<br>
+          실제 거래는 이루어지지 않습니다
+        </div>
+      </div>
+
+      <!-- 로딩 -->
+      <div id="loading-state" style="display:none;text-align:center;padding:60px 20px;color:var(--text-secondary)">
+        <i class="bi bi-arrow-repeat spin" style="font-size:36px;display:block;margin-bottom:12px"></i>
+        <div style="font-size:14px;font-weight:600">시뮬레이션 실행 중...</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:6px">후보 스캔 → 다음날 가격 조회 → P&L 계산</div>
+      </div>
+
+      <!-- 결과 패널 -->
+      <div id="result-panel" style="display:none">
+
+        <!-- 전략 파라미터 정보 -->
+        <div id="param-info" style="margin-bottom:14px;font-size:12px;color:var(--text-muted)"></div>
+
+        <!-- 요약 카드 -->
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <!-- 후보 종목 섹션 -->
+        <div class="sec-hdr">
+          <i class="bi bi-list-check"></i>
+          선정 후보 종목
+          <span class="sec-badge" id="cand-count">0건</span>
+          <span style="margin-left:auto;font-size:10px;color:var(--text-muted)" id="cand-date-info"></span>
+        </div>
+        <div style="overflow-x:auto;margin-bottom:4px">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>종목</th>
+                <th>시장</th>
+                <th style="text-align:right">종가(매수가)</th>
+                <th style="text-align:right">목표가 (+%)</th>
+                <th style="text-align:right">손절가 (-%)</th>
+                <th style="text-align:right">스코어</th>
+                <th>신호</th>
+                <th style="text-align:right">RSI</th>
+                <th style="text-align:right">거래대금순위</th>
+              </tr>
+            </thead>
+            <tbody id="cand-body"></tbody>
+          </table>
+        </div>
+
+        <!-- 시뮬레이션 결과 섹션 -->
+        <div class="sec-hdr">
+          <i class="bi bi-bar-chart-line-fill"></i>
+          시뮬레이션 결과
+          <span class="sec-badge" id="trade-count">0건</span>
+          <span style="margin-left:auto;font-size:10px;color:var(--text-muted)">다음 영업일 OHLCV 기반 청산</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>종목</th>
+                <th>시장</th>
+                <th style="text-align:right">매수가</th>
+                <th style="text-align:right">다음날 시가</th>
+                <th style="text-align:right">청산가</th>
+                <th style="text-align:right">수익률</th>
+                <th style="text-align:right">순손익(1주)</th>
+                <th>청산사유</th>
+                <th>청산일</th>
+              </tr>
+            </thead>
+            <tbody id="trade-body"></tbody>
+          </table>
+        </div>
+
+        <!-- 청산 유형 범례 -->
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--text-muted)">
+          <span><span class="exit-TARGET">TARGET</span> / <span class="exit-TARGET_GAP">TARGET_GAP</span> — 목표가 달성</span>
+          <span><span class="exit-STOP">STOP</span> / <span class="exit-STOP_GAP">STOP_GAP</span> — 손절 청산</span>
+          <span><span class="exit-GROUP_SELL">GROUP_SELL</span> — 그룹 강제 청산</span>
+          <span><span class="exit-CLOSE">CLOSE</span> — 종가 청산</span>
+        </div>
+
+      </div><!-- /result-panel -->
+
+    </div><!-- /result-area -->
+
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/static/paper_trading.js"></script>
+</body>
+</html>

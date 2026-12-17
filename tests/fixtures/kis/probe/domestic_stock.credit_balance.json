@@ -1,0 +1,75 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "11701",
+  "fid_input_iscd": "0000",
+  "fid_option": "2",
+  "fid_rank_sort_cls_code": "0"
+ },
+ "body": {
+  "output1": [
+   {
+    "bstp_cls_code": "1001",
+    "hts_kor_isnm": "종합",
+    "stnd_date1": "20261208",
+    "stnd_date2": "20261209"
+   }
+  ],
+  "output2": [
+   {
+    "mksc_shrn_iscd": "003610",
+    "hts_kor_isnm": "방림",
+    "stck_prpr": "5880",
+    "prdy_vrss": "0",
+    "prdy_vrss_sign": "3",
+    "prdy_ctrt": "0.00",
+    "acml_vol": "51228",
+    "whol_loan_rmnd_stcn": "1934976",
+    "whol_loan_rmnd_amt": "892765",
+    "whol_loan_rmnd_rate": "6.01",
+    "whol_stln_rmnd_stcn": "0",
+    "whol_stln_rmnd_amt": "0",
+    "whol_stln_rmnd_rate": "0.00",
+    "nday_vrss_loan_rmnd_inrt": "0.02",
+    "nday_vrss_stln_rmnd_inrt": "0.00"
+   },
+   {
+    "mksc_shrn_iscd": "388050",
+    "hts_kor_isnm": "지투파워",
+    "stck_prpr": "7970",
+    "prdy_vrss": "160",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.05",
+    "acml_vol": "235008",
+    "whol_loan_rmnd_stcn": "1094778",
+    "whol_loan_rmnd_amt": "975685",
+    "whol_loan_rmnd_rate": "5.84",
+    "whol_stln_rmnd_stcn": "66",
+    "whol_stln_rmnd_amt": "55",
+    "whol_stln_rmnd_rate": "0.00",
+    "nday_vrss_loan_rmnd_inrt": "0.00",
+    "nday_vrss_stln_rmnd_inrt": "0.00"
+   },
+   {
+    "mksc_shrn_iscd": "190510",
+    "hts_kor_isnm": "나무가",
+    "stck_prpr": "20800",
+    "prdy_vrss": "1200",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "6.12",
+    "acml_vol": "1457011",
+    "whol_loan_rmnd_stcn": "774916",
+    "whol_loan_rmnd_amt": "1282578",
+    "whol_loan_rmnd_rate": "5.49",
+    "whol_stln_rmnd_stcn": "0",
+    "whol_stln_rmnd_amt": "0",
+    "whol_stln_rmnd_rate": "0.00",
+    "nday_vrss_loan_rmnd_inrt": "0.13",
+    "nday_vrss_stln_rmnd_inrt": "0.00"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

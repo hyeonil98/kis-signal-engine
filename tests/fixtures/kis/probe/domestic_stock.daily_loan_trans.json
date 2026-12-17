@@ -1,0 +1,55 @@
+{
+ "params": {
+  "mrkt_div_cls_code": "1",
+  "mksc_shrn_iscd": "005930",
+  "start_date": "20240301",
+  "end_date": "20240328",
+  "cts": ""
+ },
+ "body": {
+  "output1": [
+   {
+    "bsop_date": "20240328",
+    "stck_prpr": "2745.82",
+    "prdy_vrss_sign": "5",
+    "prdy_vrss": "-9.29",
+    "prdy_ctrt": "-0.34",
+    "acml_vol": "419277900",
+    "new_stcn": "18562869",
+    "rdmp_stcn": "19560260",
+    "prdy_rmnd_vrss": "-997391",
+    "rmnd_stcn": "944913372",
+    "rmnd_amt": "45875948"
+   },
+   {
+    "bsop_date": "20240327",
+    "stck_prpr": "2755.11",
+    "prdy_vrss_sign": "5",
+    "prdy_vrss": "-1.98",
+    "prdy_ctrt": "-0.07",
+    "acml_vol": "510644000",
+    "new_stcn": "37356814",
+    "rdmp_stcn": "18933664",
+    "prdy_rmnd_vrss": "18423150",
+    "rmnd_stcn": "945910763",
+    "rmnd_amt": "46586731"
+   },
+   {
+    "bsop_date": "20240326",
+    "stck_prpr": "2757.09",
+    "prdy_vrss_sign": "2",
+    "prdy_vrss": "19.52",
+    "prdy_ctrt": "0.71",
+    "acml_vol": "448300900",
+    "new_stcn": "24909965",
+    "rdmp_stcn": "19771844",
+    "prdy_rmnd_vrss": "5138121",
+    "rmnd_stcn": "927487613",
+    "rmnd_amt": "45401268"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

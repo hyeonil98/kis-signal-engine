@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 종목 조회</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    /* ── 레이아웃 ── */
+    .stocks-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .stocks-layout { grid-template-columns: 1fr; } }
+
+    /* ── 툴바 ── */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 0 0 240px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 36px 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .search-icon {
+      position: absolute; right: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px;
+      pointer-events: none;
+    }
+
+    .mkt-btns { display: flex; gap: 4px; }
+    .mkt-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer; font-size: 12px; font-weight: 600;
+      transition: all .15s;
+    }
+    .mkt-btn.active {
+      background: rgba(41,121,255,.14);
+      border-color: rgba(41,121,255,.4);
+      color: var(--accent-soft);
+    }
+
+    .sector-select {
+      padding: 6px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary); font-size: 12px;
+      min-width: 140px;
+    }
+    .sector-select:focus { outline: none; border-color: var(--accent); }
+
+    .sort-btns { display: flex; gap: 4px; margin-left: auto; }
+    .sort-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer; font-size: 11px;
+      transition: all .15s; display: flex; align-items: center; gap: 4px;
+    }
+    .sort-btn.active {
+      background: rgba(41,121,255,.12);
+      border-color: rgba(41,121,255,.35);
+      color: var(--accent-soft);
+    }
+
+    /* ── 결과 헤더 ── */
+    .result-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .result-count {
+      font-size: 12px; color: var(--text-muted);
+      padding: 3px 10px; border-radius: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .base-date-badge {
+      font-size: 11px; color: var(--accent);
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    /* ── 테이블 ── */
+    .stocks-table tbody tr { cursor: pointer; }
+    .stocks-table tbody tr.selected td { background: rgba(41,121,255,.1) !important; }
+    .stocks-table tbody tr:hover td  { background: var(--bg-hover) !important; }
+
+    /* ── 페이지네이션 ── */
+    .pagination {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 12px; justify-content: center;
+    }
+    .page-btn {
+      padding: 5px 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-surface);
+      color: var(--text-secondary); cursor: pointer; font-size: 12px;
+      transition: all .12s;
+    }
+    .page-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active {
+      background: rgba(41,121,255,.2);
+      border-color: rgba(41,121,255,.5);
+      color: var(--accent-soft);
+    }
+    .page-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .page-info { font-size: 12px; color: var(--text-muted); padding: 0 6px; }
+
+    /* ── 상세 패널 ── */
+    .detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      position: sticky;
+      top: 72px;
+      overflow: hidden;
+    }
+    .detail-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+    }
+    .detail-empty i { font-size: 36px; display: block; margin-bottom: 10px; opacity: .3; }
+
+    .detail-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-stock-name {
+      font-size: 17px; font-weight: 800; margin-bottom: 4px;
+    }
+    .detail-meta {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .detail-code {
+      font-family: monospace; font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .detail-price-section {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-price {
+      font-size: 24px; font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .detail-change { font-size: 14px; font-weight: 600; }
+    .price-up   { color: var(--bull); }
+    .price-down { color: var(--bear); }
+    .price-flat { color: var(--text-muted); }
+
+    .ohlcv-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px; margin-top: 10px;
+    }
+    .ohlcv-item {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+    .ohlcv-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+    .ohlcv-value { font-size: 13px; font-weight: 600; }
+
+    .detail-section {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-section:last-child { border-bottom: none; }
+    .section-title {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .5px;
+      color: var(--text-muted); margin-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .info-item {
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+    }
+    .info-label { font-size: 10px; color: var(--text-muted); margin-bottom: 2px; }
+    .info-value { font-size: 12px; font-weight: 600; }
+
+    .indicator-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 0; border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .indicator-row:last-child { border-bottom: none; }
+    .indicator-label { color: var(--text-muted); }
+    .indicator-value { font-weight: 600; }
+
+    .detail-actions {
+      padding: 12px 18px;
+      display: flex; gap: 8px;
+    }
+    .btn-chart {
+      flex: 1; padding: 8px;
+      background: var(--accent); border: none;
+      border-radius: var(--radius-sm);
+      color: #fff; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: opacity .15s;
+    }
+    .btn-chart:hover { opacity: .85; }
+    .btn-screener {
+      padding: 8px 14px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary); font-size: 12px;
+      cursor: pointer; text-decoration: none;
+      display: flex; align-items: center; gap: 5px;
+      transition: all .15s;
+    }
+    .btn-screener:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── 신호 배지 ── */
+    .sig-STRONG_BUY { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(255,59,48,.2);color:var(--bull); }
+    .sig-BUY        { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(255,59,48,.1);color:var(--bull); }
+    .sig-SELL       { display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(41,121,255,.1);color:var(--bear); }
+    .sig-STRONG_SELL{ display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:rgba(41,121,255,.2);color:var(--bear); }
+    .sig-null       { display:inline-flex;font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(120,130,150,.1);color:var(--text-muted); }
+
+    .spin { animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-row td { text-align: center; padding: 40px; color: var(--text-muted); }
+    .empty-row  td { text-align: center; padding: 60px; color: var(--text-muted); }
+    .empty-row i  { font-size: 36px; display: block; margin-bottom: 8px; opacity: .3; }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link active">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="main-content">
+  <div class="page-header" style="margin-bottom:16px">
+    <div>
+      <h1 class="page-title"><i class="bi bi-building" style="margin-right:8px"></i>종목 조회</h1>
+      <p class="page-sub">KOSPI / KOSDAQ 전체 종목 검색 및 기업 정보 조회</p>
+    </div>
+  </div>
+
+  <!-- 툴바 -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <input type="text" id="stock-search" class="search-input"
+        placeholder="종목명 또는 코드 검색..."
+        autocomplete="off"
+        oninput="onSearchInput(this.value)">
+      <i class="bi bi-search search-icon"></i>
+    </div>
+
+    <div class="mkt-btns">
+      <button class="mkt-btn active" id="mkt-ALL"    onclick="setMarket('ALL')">전체</button>
+      <button class="mkt-btn"        id="mkt-KOSPI"  onclick="setMarket('KOSPI')">KOSPI</button>
+      <button class="mkt-btn"        id="mkt-KOSDAQ" onclick="setMarket('KOSDAQ')">KOSDAQ</button>
+    </div>
+
+    <select class="sector-select" id="sector-select" aria-label="업종 선택" onchange="setSector(this.value)">
+      <option value="">섹터 전체</option>
+    </select>
+
+    <div class="sort-btns">
+      <button class="sort-btn active" id="sort-trading_value" onclick="setSort('trading_value')">
+        <i class="bi bi-bar-chart-fill"></i> 거래대금
+      </button>
+      <button class="sort-btn" id="sort-market_cap" onclick="setSort('market_cap')">
+        <i class="bi bi-buildings"></i> 시가총액
+      </button>
+      <button class="sort-btn" id="sort-change_rate" onclick="setSort('change_rate')">
+        <i class="bi bi-arrow-up-right"></i> 등락률
+      </button>
+      <button class="sort-btn" id="sort-korean_name" onclick="setSort('korean_name')">
+        <i class="bi bi-sort-alpha-down"></i> 이름순
+      </button>
+    </div>
+  </div>
+
+  <div class="stocks-layout">
+    <!-- 좌측: 종목 리스트 -->
+    <div>
+      <div class="result-header">
+        <span style="font-size:14px;font-weight:700">종목 목록</span>
+        <span class="result-count" id="result-count">로딩 중...</span>
+        <span class="base-date-badge" id="base-date-badge"></span>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="data-table stocks-table">
+          <thead>
+            <tr>
+              <th>종목명</th>
+              <th>시장</th>
+              <th style="text-align:right">현재가</th>
+              <th style="text-align:right">등락률</th>
+              <th style="text-align:right">거래대금</th>
+              <th style="text-align:right">시가총액</th>
+              <th style="text-align:center">RSI</th>
+              <th style="text-align:center">신호</th>
+            </tr>
+          </thead>
+          <tbody id="stocks-body">
+            <tr class="loading-row">
+              <td colspan="8">
+                <i class="bi bi-arrow-repeat spin" style="font-size:20px;margin-bottom:8px;display:block"></i>
+                데이터 로딩 중...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+    <!-- 우측: 상세 패널 -->
+    <div class="detail-panel" id="detail-panel">
+      <div class="detail-empty">
+        <i class="bi bi-building"></i>
+        <div style="font-size:14px;font-weight:600;margin-bottom:6px">종목을 선택하세요</div>
+        <div style="font-size:12px">리스트에서 종목을 클릭하면<br>상세 정보가 표시됩니다</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/static/stocks.js"></script>
+</body>
+</html>

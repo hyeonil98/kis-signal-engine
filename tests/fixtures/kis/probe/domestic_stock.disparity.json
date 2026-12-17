@@ -1,0 +1,67 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20178",
+  "fid_div_cls_code": "0",
+  "fid_hour_cls_code": "5",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "",
+  "fid_input_price_2": "",
+  "fid_rank_sort_cls_code": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output": [
+   {
+    "mksc_shrn_iscd": "289220",
+    "data_rank": "1",
+    "hts_kor_isnm": "자이언트스텝",
+    "stck_prpr": "1994",
+    "prdy_vrss": "460",
+    "prdy_ctrt": "29.99",
+    "prdy_vrss_sign": "1",
+    "acml_vol": "3172506",
+    "d5_dsrt": "141.14",
+    "d10_dsrt": "152.93",
+    "d20_dsrt": "166.84",
+    "d60_dsrt": "180.18",
+    "d120_dsrt": "173.15"
+   },
+   {
+    "mksc_shrn_iscd": "004545",
+    "data_rank": "2",
+    "hts_kor_isnm": "깨끗한나라우",
+    "stck_prpr": "6370",
+    "prdy_vrss": "1465",
+    "prdy_ctrt": "29.87",
+    "prdy_vrss_sign": "1",
+    "acml_vol": "47464",
+    "d5_dsrt": "135.97",
+    "d10_dsrt": "128.41",
+    "d20_dsrt": "124.54",
+    "d60_dsrt": "151.80",
+    "d120_dsrt": "133.65"
+   },
+   {
+    "mksc_shrn_iscd": "010280",
+    "data_rank": "3",
+    "hts_kor_isnm": "아이티센엔텍",
+    "stck_prpr": "10880",
+    "prdy_vrss": "1920",
+    "prdy_ctrt": "21.43",
+    "prdy_vrss_sign": "2",
+    "acml_vol": "3832491",
+    "d5_dsrt": "134.95",
+    "d10_dsrt": "152.27",
+    "d20_dsrt": "167.81",
+    "d60_dsrt": "192.22",
+    "d120_dsrt": "204.40"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

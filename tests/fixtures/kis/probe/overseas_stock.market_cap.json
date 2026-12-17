@@ -1,0 +1,85 @@
+{
+ "params": {
+  "EXCD": "SZS",
+  "VOL_RANG": "1",
+  "KEYB": "",
+  "AUTH": "",
+  "CURR_GB": "0"
+ },
+ "body": {
+  "output1": {
+   "curr": "CNY",
+   "t_rate": "198.38",
+   "zdiv": "3",
+   "stat": "15분지연",
+   "crec": "100",
+   "trec": "3860",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DSZS300750",
+    "excd": "SZS",
+    "symb": "300750",
+    "name": "닝더스다이(CATL)",
+    "last": "202.120",
+    "sign": "2",
+    "diff": "2.540",
+    "rate": "+1.27",
+    "tvol": "45254985",
+    "shar": "4408949386",
+    "tomv": "891136849898",
+    "grav": "2.35",
+    "rank": "1",
+    "ename": "CONTEMPORARY AMPEREX TECHNOLOGY CO",
+    "e_ordyn": "",
+    "last_org": "202.120",
+    "diff_org": "2.540",
+    "tomv_org": "891136849898"
+   },
+   {
+    "rsym": "DSZS000333",
+    "excd": "SZS",
+    "symb": "000333",
+    "name": "메이디그룹",
+    "last": "92.780",
+    "sign": "2",
+    "diff": "0.180",
+    "rate": "+0.19",
+    "tvol": "19992166",
+    "shar": "6979734699",
+    "tomv": "647579785373",
+    "grav": "1.71",
+    "rank": "2",
+    "ename": "MIDEA GROUP CO LTD",
+    "e_ordyn": "○",
+    "last_org": "92.780",
+    "diff_org": "0.180",
+    "tomv_org": "647579785373"
+   },
+   {
+    "rsym": "DSZS300308",
+    "excd": "SZS",
+    "symb": "300308",
+    "name": "중지쉬촹",
+    "last": "413.550",
+    "sign": "2",
+    "diff": "9.030",
+    "rate": "+2.23",
+    "tvol": "38867155",
+    "shar": "1109581578",
+    "tomv": "458867461582",
+    "grav": "1.21",
+    "rank": "3",
+    "ename": "ZHONGJI INNOLIGHT CO LTD",
+    "e_ordyn": "",
+    "last_org": "413.550",
+    "diff_org": "9.030",
+    "tomv_org": "458867461582"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

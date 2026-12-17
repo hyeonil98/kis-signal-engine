@@ -1,0 +1,77 @@
+{
+ "params": {
+  "excd": "NAS",
+  "icod": "010",
+  "vol_rang": "0",
+  "auth": "",
+  "keyb": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "crec": "30",
+   "trec": "30",
+   "nrec": "30"
+  },
+  "output2": [
+   {
+    "rsym": "DNASAMTX",
+    "excd": "NAS",
+    "symb": "AMTX",
+    "name": "에이메티스",
+    "last": "0.8312",
+    "sign": "5",
+    "diff": "0.0096",
+    "rate": "-1.14",
+    "tvol": "327924",
+    "vask": "100",
+    "pask": "0.8313",
+    "pbid": "0.8232",
+    "vbid": "500",
+    "seqn": "1",
+    "ename": "AEMETIS INC",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASAREC",
+    "excd": "NAS",
+    "symb": "AREC",
+    "name": "아메리칸 리소시스",
+    "last": "1.3950",
+    "sign": "2",
+    "diff": "0.0150",
+    "rate": "+1.09",
+    "tvol": "671119",
+    "vask": "1364",
+    "pask": "1.4000",
+    "pbid": "1.3900",
+    "vbid": "3100",
+    "seqn": "2",
+    "ename": "AMERICAN RESOURCES CORPORATION",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASARLP",
+    "excd": "NAS",
+    "symb": "ARLP",
+    "name": "얼라이언스 리소스 파트너스",
+    "last": "22.2800",
+    "sign": "5",
+    "diff": "0.1700",
+    "rate": "-0.76",
+    "tvol": "250439",
+    "vask": "254",
+    "pask": "22.3200",
+    "pbid": "22.2700",
+    "vbid": "9",
+    "seqn": "3",
+    "ename": "ALLIANCE RESOURCE PARTNERS LP",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

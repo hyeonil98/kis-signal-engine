@@ -1,0 +1,41 @@
+{
+  "label": "after-step4",
+  "buffer_pool_mb": 2048,
+  "partitions": 20,
+  "data_range": [
+    "2026-03-27",
+    "2026-09-11"
+  ],
+  "results": [
+    {
+      "query": "A  하루치 전 종목 분봉 집계 (SELECT_LAST_HOUR_VOLUME_SURGE)",
+      "seconds": 1.343,
+      "rows": 4602
+    },
+    {
+      "query": "A1 같은 날짜, 인덱스만 읽는 COUNT(*)  ← A 와의 차이가 랜덤 읽기 비용",
+      "seconds": 0.276,
+      "rows": 1
+    },
+    {
+      "query": "B  한 종목 전체 기간 분봉",
+      "seconds": 0.201,
+      "rows": 31460
+    },
+    {
+      "query": "C  한 종목 당일 마지막 분봉 (SELECT_LAST_MINUTE_CANDLE)",
+      "seconds": 0.002,
+      "rows": 1
+    },
+    {
+      "query": "D  일봉 + 지표 조인 (ML 학습 로드)",
+      "seconds": 0.102,
+      "rows": 1270
+    },
+    {
+      "query": "E  볼린저 돌파 후보 (전략 스캔, 일봉만)",
+      "seconds": 0.002,
+      "rows": 7
+    }
+  ]
+}

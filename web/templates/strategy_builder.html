@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 전략 빌더</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    /* ── 전략 빌더 전용 스타일 ── */
+    .sb-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .sb-layout { grid-template-columns: 1fr; } }
+
+    /* 사이드 설정 패널 */
+    .sb-settings { position: sticky; top: 72px; }
+
+    /* 조건 아코디언 */
+    .sb-category {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .sb-cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      user-select: none;
+      transition: background .15s;
+    }
+    .sb-cat-header:hover { background: var(--bg-hover); }
+    .sb-cat-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+    .sb-cat-title { font-size: 13px; font-weight: 600; flex: 1; }
+    .sb-cat-badge {
+      font-size: 11px; padding: 2px 8px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.06);
+      color: var(--text-muted);
+    }
+    .sb-cat-badge.has-active {
+      background: rgba(41,121,255,.15);
+      color: var(--accent-soft);
+    }
+    .sb-cat-chevron { color: var(--text-muted); transition: transform .2s; font-size: 12px; }
+    .sb-category.open .sb-cat-chevron { transform: rotate(180deg); }
+    .sb-cat-body { display: none; padding: 8px; background: var(--bg-card); }
+    .sb-category.open .sb-cat-body { display: block; }
+
+    /* 조건 카드 */
+    .cond-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      transition: border-color .15s;
+    }
+    .cond-card.active { border-color: #2979FF44; }
+    .cond-top { display: flex; align-items: center; gap: 10px; }
+    .cond-info { flex: 1; min-width: 0; }
+    .cond-name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+    .cond-desc { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+    /* 조건 활성화 시 확장 영역 */
+    .cond-expanded {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .cond-card.active .cond-expanded { display: block; }
+
+    .cond-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    /* 필수 체크 */
+    .required-wrap {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .required-wrap input { accent-color: #FF3B30; }
+
+    /* 가중치 슬라이더 */
+    .weight-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--text-secondary);
+    }
+    .weight-row input[type=range] { width: 90px; accent-color: #2979FF; }
+    .weight-val {
+      min-width: 20px; text-align: center;
+      font-size: 12px; font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    /* 파라미터 입력 */
+    .param-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .param-item label {
+      display: block; font-size: 10px; color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .param-item input[type=number],
+    .param-item input[type=range] {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-primary);
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+    .param-item .range-wrap {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .param-item .range-val {
+      font-size: 11px; color: var(--accent-soft);
+      min-width: 36px; text-align: right;
+    }
+
+    /* 미리보기 패널 */
+    .preview-panel {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .preview-header {
+      background: var(--bg-surface);
+      padding: 10px 16px;
+      display: flex; align-items: center;
+      justify-content: space-between;
+      font-size: 13px; font-weight: 600;
+    }
+    .preview-body { padding: 12px; background: var(--bg-card); }
+
+    /* 저장 전략 목록 */
+    .saved-list { max-height: 240px; overflow-y: auto; }
+    .saved-item {
+      display: flex; align-items: center;
+      padding: 8px 10px; gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      transition: background .15s;
+    }
+    .saved-item:hover { background: var(--bg-hover); }
+    .saved-item .si-name { flex: 1; font-size: 12px; font-weight: 600; }
+    .saved-item .si-meta { font-size: 10px; color: var(--text-muted); }
+
+    /* 설정 입력 그룹 */
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-input-num {
+      width: 100%; padding: 7px 10px;
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary); font-size: 13px;
+    }
+    .form-input-num:focus { outline: none; border-color: #2979FF; }
+    .form-label-sm { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; display: block; }
+
+    /* 빈 상태 */
+    .no-cond { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 12px; }
+    .no-cond i { font-size: 28px; display: block; margin-bottom: 8px; opacity: .4; }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link active">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title"><i class="bi bi-sliders2" style="margin-right:8px"></i>전략 빌더</h1>
+      <p class="page-sub">기술적 지표 조건을 조합해 나만의 트레이딩 전략을 설계합니다</p>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="runPreview()" id="preview-btn">
+        <i class="bi bi-eye"></i> 미리보기
+      </button>
+      <button class="btn btn-primary" onclick="saveStrategy()" id="save-btn">
+        <i class="bi bi-save"></i> 전략 저장
+      </button>
+    </div>
+  </div>
+
+  <div class="sb-layout">
+
+    <!-- ── 좌: 설정 패널 ──────────────────────────────── -->
+    <div class="sb-settings">
+
+      <!-- 전략 기본 설정 -->
+      <div class="panel" style="margin-bottom:12px">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="icon" style="background:rgba(41,121,255,.1);color:var(--accent-soft)">
+              <i class="bi bi-gear"></i>
+            </div>
+            기본 설정
+          </div>
+        </div>
+        <div class="panel-body" style="padding:16px">
+
+          <div class="form-group">
+            <label class="form-label" for="s-name">전략명</label>
+            <input type="text" id="s-name" class="form-input-dark"
+              placeholder="예: BB돌파 + RSI 모멘텀" style="width:100%">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="s-desc">설명 (선택)</label>
+            <textarea id="s-desc" class="form-input-dark"
+              rows="2" placeholder="전략 설명..."
+              style="width:100%;resize:vertical"></textarea>
+          </div>
+
+          <div class="settings-grid" style="margin-top:4px">
+            <div>
+              <label class="form-label-sm" for="s-profit">목표 수익률 (%)</label>
+              <input type="number" id="s-profit" class="form-input-num"
+                value="5" min="1" max="30" step="0.5">
+            </div>
+            <div>
+              <label class="form-label-sm" for="s-stop">손절 비율 (%)</label>
+              <input type="number" id="s-stop" class="form-input-num"
+                value="-2" min="-20" max="-0.5" step="0.5">
+            </div>
+            <div>
+              <label class="form-label-sm" for="s-count">최대 종목 수</label>
+              <input type="number" id="s-count" class="form-input-num"
+                value="5" min="1" max="20">
+            </div>
+            <div>
+              <label class="form-label-sm" for="s-minscore">최소 점수</label>
+              <input type="number" id="s-minscore" class="form-input-num"
+                value="3" min="0" max="30" step="0.5">
+            </div>
+            <div style="grid-column:1/-1">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                <label class="form-label-sm" style="margin:0">거래대금 순위 상한 (TOP N)</label>
+                <label class="toggle-switch" style="width:28px;height:16px" title="필터 사용 여부">
+                  <input type="checkbox" id="s-trrank-use" aria-label="거래대금 순위 상한 사용" checked
+                    onchange="toggleTrRank(this.checked)">
+                  <span class="toggle-slider"></span>
+                </label>
+                <span id="s-trrank-use-label"
+                  style="font-size:11px;color:var(--text-muted)">사용</span>
+              </div>
+              <input type="number" id="s-trrank" aria-label="거래대금 순위 상한 (TOP N)" class="form-input-num"
+                value="100" min="10" max="500">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 저장된 전략 목록 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="icon" style="background:rgba(123,97,255,.1);color:var(--purple-soft)">
+              <i class="bi bi-bookmark-star"></i>
+            </div>
+            저장된 전략
+          </div>
+          <button class="btn btn-ghost btn-icon" onclick="loadSavedList()" title="새로고침">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+        </div>
+        <div class="panel-body" style="padding:12px">
+          <div class="saved-list" id="saved-list">
+            <div class="no-cond">
+              <i class="bi bi-inbox"></i>저장된 전략 없음
+            </div>
+          </div>
+          <button class="btn btn-ghost" onclick="newStrategy()"
+            style="width:100%;margin-top:8px;justify-content:center">
+            <i class="bi bi-plus"></i> 새 전략 만들기
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /sb-settings -->
+
+    <!-- ── 우: 조건 빌더 ──────────────────────────────── -->
+    <div>
+
+      <!-- 활성 조건 요약 배지 -->
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <span style="font-size:13px;font-weight:600">조건 설정</span>
+        <span class="badge" id="active-count-badge"
+          style="background:rgba(41,121,255,.1);color:var(--accent-soft);border:1px solid rgba(41,121,255,.2)">
+          0개 활성
+        </span>
+        <span class="badge" id="required-count-badge"
+          style="background:rgba(255,59,48,.1);color:var(--red-soft);border:1px solid rgba(255,59,48,.2)">
+          0개 필수
+        </span>
+      </div>
+
+      <!-- 카테고리 아코디언 (JS로 렌더링) -->
+      <div id="condition-accordion">
+        <div class="no-cond"><i class="bi bi-hourglass-split"></i>조건 로딩 중...</div>
+      </div>
+
+      <!-- 미리보기 결과 -->
+      <div class="preview-panel" id="preview-panel" style="display:none">
+        <div class="preview-header">
+          <div style="display:flex;align-items:center;gap:8px">
+            <i class="bi bi-eye" style="color:var(--accent-soft)"></i>
+            미리보기 결과
+            <span class="badge" id="preview-date-badge"
+              style="background:rgba(41,121,255,.1);color:var(--accent-soft)">—</span>
+          </div>
+          <div>
+            <span id="preview-count-label"
+              style="font-size:13px;font-weight:700;color:var(--bull)">— 종목</span>
+            <span style="font-size:11px;color:var(--text-muted);margin-left:6px">선정</span>
+          </div>
+        </div>
+        <div class="preview-body">
+          <div class="table-scroll" style="max-height:280px">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>종목코드</th>
+                  <th>종목명</th>
+                  <th>시장</th>
+                  <th class="text-right">종가</th>
+                  <th class="text-right">점수</th>
+                  <th class="text-right">거래량비율</th>
+                  <th class="text-right">RSI</th>
+                  <th>신호</th>
+                  <th class="text-right">대금순위</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="preview-tbody">
+                <tr><td colspan="9" style="text-align:center;padding:24px;color:var(--text-muted)">미리보기를 실행하세요</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn btn-ghost btn-preset" onclick="openBacktestWithThis()">
+              <i class="bi bi-graph-up"></i> 이 전략으로 백테스트
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /조건 빌더 -->
+  </div><!-- /sb-layout -->
+</div><!-- /main-content -->
+
+<div id="toast-container"></div>
+<script src="/static/strategy_builder.js"></script>
+</body>
+</html>

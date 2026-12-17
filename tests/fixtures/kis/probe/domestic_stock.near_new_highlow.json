@@ -1,0 +1,77 @@
+{
+ "params": {
+  "fid_aply_rang_prc_1": "10000",
+  "fid_aply_rang_prc_2": "50000",
+  "fid_aply_rang_vol": "100",
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20187",
+  "fid_div_cls_code": "0",
+  "fid_input_cnt_1": "0",
+  "fid_input_cnt_2": "10",
+  "fid_input_iscd": "0000",
+  "fid_prc_cls_code": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "hts_kor_isnm": "KODEX 27-12 회사채(AA-이상)액티브",
+    "mksc_shrn_iscd": "0007F0",
+    "stck_prpr": "10300",
+    "prdy_vrss_sign": "3",
+    "prdy_vrss": "0",
+    "prdy_ctrt": "0.00",
+    "askp": "10300",
+    "askp_rsqn1": "5964",
+    "bidp": "10295",
+    "bidp_rsqn1": "15104",
+    "acml_vol": "65877",
+    "new_hgpr": "10305",
+    "hprc_near_rate": "0.05",
+    "new_lwpr": "10040",
+    "lwpr_near_rate": "-2.52",
+    "stck_sdpr": "10300"
+   },
+   {
+    "hts_kor_isnm": "KODEX 금융채1~2년(AA-이상)PLUS액티브",
+    "mksc_shrn_iscd": "0162M0",
+    "stck_prpr": "10220",
+    "prdy_vrss_sign": "2",
+    "prdy_vrss": "10",
+    "prdy_ctrt": "0.10",
+    "askp": "10220",
+    "askp_rsqn1": "8689",
+    "bidp": "10215",
+    "bidp_rsqn1": "2",
+    "acml_vol": "4387",
+    "new_hgpr": "10225",
+    "hprc_near_rate": "0.05",
+    "new_lwpr": "9915",
+    "lwpr_near_rate": "-2.98",
+    "stck_sdpr": "10210"
+   },
+   {
+    "hts_kor_isnm": "KODEX 28-12 회사채(AA-이상)액티브",
+    "mksc_shrn_iscd": "0119H0",
+    "stck_prpr": "10075",
+    "prdy_vrss_sign": "2",
+    "prdy_vrss": "5",
+    "prdy_ctrt": "0.05",
+    "askp": "10075",
+    "askp_rsqn1": "6662",
+    "bidp": "10070",
+    "bidp_rsqn1": "3560",
+    "acml_vol": "36680",
+    "new_hgpr": "10095",
+    "hprc_near_rate": "0.20",
+    "new_lwpr": "9805",
+    "lwpr_near_rate": "-2.68",
+    "stck_sdpr": "10070"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

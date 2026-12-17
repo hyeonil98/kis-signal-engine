@@ -1,0 +1,42 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "U",
+  "fid_input_hour_1": "",
+  "fid_input_iscd": "0001",
+  "fid_mkop_cls_code": "1"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_cntg_hour": "666666",
+    "bstp_nmix_prpr": "5419.05",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_vrss": "158.17",
+    "prdy_ctrt": "3.01",
+    "acml_vol": "1928",
+    "acml_tr_pbmn": "169157"
+   },
+   {
+    "stck_cntg_hour": "085950",
+    "bstp_nmix_prpr": "5420.58",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_vrss": "159.70",
+    "prdy_ctrt": "3.04",
+    "acml_vol": "1677",
+    "acml_tr_pbmn": "153588"
+   },
+   {
+    "stck_cntg_hour": "085940",
+    "bstp_nmix_prpr": "5417.85",
+    "prdy_vrss_sign": "2",
+    "bstp_nmix_prdy_vrss": "156.97",
+    "prdy_ctrt": "2.98",
+    "acml_vol": "1583",
+    "acml_tr_pbmn": "141106"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

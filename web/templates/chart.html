@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 종목 차트</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    /* ── 차트 전용 스타일 ── */
+
+    /* 툴바 */
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 0 0 260px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 36px 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 13px;
+    }
+    .search-input:focus { outline: none; border-color: #2979FF; }
+    .search-icon {
+      position: absolute;
+      right: 10px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px;
+      pointer-events: none;
+    }
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0; right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 24px rgba(0,0,0,.4);
+      z-index: 100;
+      max-height: 260px;
+      overflow-y: auto;
+      display: none;
+    }
+    .search-dropdown.open { display: block; }
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: background .12s;
+    }
+    .search-result-item:hover { background: var(--bg-hover); }
+    .sri-code {
+      font-family: monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-width: 60px;
+    }
+    .sri-name { font-size: 13px; font-weight: 500; flex: 1; }
+
+    /* 날짜 프리셋 */
+    .date-presets { display: flex; gap: 4px; }
+    .preset-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 12px;
+      transition: all .15s;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      background: rgba(41,121,255,.12);
+      border-color: rgba(41,121,255,.35);
+      color: var(--accent-soft);
+    }
+
+    /* 지표 토글 */
+    .indicator-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .tog-btn {
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      transition: all .15s;
+    }
+    .tog-btn.active {
+      background: rgba(41,121,255,.14);
+      border-color: rgba(41,121,255,.4);
+      color: var(--accent-soft);
+    }
+
+    /* 종목 정보 바 */
+    .stock-info-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+    }
+    .sib-name { font-size: 15px; font-weight: 700; }
+    .sib-code { font-family: monospace; font-size: 12px; color: var(--text-muted); }
+    .sib-price { font-size: 18px; font-weight: 800; }
+    .sib-change-up   { color: var(--bull); }
+    .sib-change-down { color: var(--bear); }
+    .sib-sep { color: var(--border); }
+
+    /* OHLCV 레전드 */
+    .chart-legend {
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      z-index: 10;
+      font-size: 11px;
+      pointer-events: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(var(--bg-card-rgb, 20,22,30), .7);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .legend-val { color: var(--text-primary); font-weight: 600; }
+    .legend-lbl { color: var(--text-muted); }
+
+    /* 차트 패널 */
+    .chart-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .chart-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .chart-panel-header i { margin-right: 5px; }
+    .chart-container { position: relative; }
+
+    /* 빈 상태 */
+    .chart-empty {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+    }
+    .chart-empty i { font-size: 48px; display: block; margin-bottom: 12px; opacity: .3; }
+    .chart-empty-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .chart-empty-sub { font-size: 13px; }
+
+    /* 로딩 상태 */
+    .chart-loading {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-secondary);
+    }
+    .chart-loading-spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .chart-loading-title { font-size: 14px; font-weight: 500; }
+
+    /* 패턴 마커 툴팁 (차트 위에 표시) */
+    .pattern-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 12px 8px;
+      background: var(--bg-card);
+    }
+    .pat-tag {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon">
+        <img src="/static/favicon.svg" width="18" height="18" alt="logo">
+      </div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link active">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ════════════════════════════════════════════════ -->
+<div class="main-content">
+
+  <div class="page-header" style="margin-bottom:14px">
+    <div>
+      <h1 class="page-title"><i class="bi bi-graph-up-arrow" style="margin-right:8px"></i>종목 차트</h1>
+      <p class="page-sub">기술적 지표와 함께 종목을 분석하고 전략 조건을 검증합니다</p>
+    </div>
+  </div>
+
+  <!-- 툴바 -->
+  <div class="chart-toolbar">
+    <!-- 검색 -->
+    <div class="search-wrap">
+      <input type="text" id="stock-search" class="search-input"
+        placeholder="종목명 또는 코드 검색..."
+        autocomplete="off"
+        oninput="onSearchInput(this.value)"
+        onkeydown="onSearchKey(event)">
+      <i class="bi bi-search search-icon"></i>
+      <div id="search-dropdown" class="search-dropdown"></div>
+    </div>
+
+    <!-- 날짜 프리셋 -->
+    <div class="date-presets">
+      <button class="preset-btn" id="preset-1" onclick="setPreset(1)">1M</button>
+      <button class="preset-btn" id="preset-3" onclick="setPreset(3)">3M</button>
+      <button class="preset-btn active" id="preset-6" onclick="setPreset(6)">6M</button>
+      <button class="preset-btn" id="preset-12" onclick="setPreset(12)">1Y</button>
+    </div>
+
+    <!-- 지표 토글 -->
+    <div class="indicator-toggles">
+      <button class="tog-btn active" id="tog-bb"       onclick="toggleIndicator('bb')">BB</button>
+      <button class="tog-btn active" id="tog-ma20"     onclick="toggleIndicator('ma20')">MA20</button>
+      <button class="tog-btn"        id="tog-ma60"     onclick="toggleIndicator('ma60')">MA60</button>
+      <button class="tog-btn"        id="tog-ma224"    onclick="toggleIndicator('ma224')">MA224</button>
+      <button class="tog-btn"        id="tog-ichimoku" onclick="toggleIndicator('ichimoku')">Ichimoku</button>
+      <button class="tog-btn active" id="tog-volume"   onclick="toggleIndicator('volume')">거래량</button>
+      <button class="tog-btn active" id="tog-rsi"      onclick="toggleIndicator('rsi')">RSI</button>
+      <button class="tog-btn"        id="tog-macd"     onclick="toggleIndicator('macd')">MACD</button>
+      <button class="tog-btn"        id="tog-stoch"    onclick="toggleIndicator('stoch')">Stoch</button>
+    </div>
+  </div>
+
+  <!-- 종목 정보 바 -->
+  <div class="stock-info-bar" id="stock-info-bar" style="display:none">
+    <span class="sib-name" id="sib-name">—</span>
+    <span class="sib-code" id="sib-code">—</span>
+    <span class="badge" id="sib-market"></span>
+    <span class="sib-sep">|</span>
+    <span class="sib-price" id="sib-price">—</span>
+    <span id="sib-change" style="font-size:13px;font-weight:600">—</span>
+    <span style="margin-left:auto;font-size:12px;color:var(--text-muted)" id="sib-period"></span>
+    <button class="btn btn-ghost btn-preset" onclick="openInStrategyBuilder()" id="btn-to-sb" title="전략 빌더에서 이 종목 참고">
+      <i class="bi bi-sliders2"></i> 전략 빌더
+    </button>
+  </div>
+
+  <!-- 빈 상태 -->
+  <div id="chart-empty" class="chart-empty">
+    <i class="bi bi-search"></i>
+    <div class="chart-empty-title">종목을 검색하세요</div>
+    <div class="chart-empty-sub">종목명 또는 코드를 입력해 차트를 불러옵니다</div>
+  </div>
+
+  <!-- 로딩 상태 -->
+  <div id="chart-loading" class="chart-loading" style="display:none">
+    <div class="chart-loading-spinner"></div>
+    <div class="chart-loading-title">차트 데이터를 불러오는 중...</div>
+  </div>
+
+  <!-- 차트 영역 (로드 후 표시) -->
+  <div id="charts-area" style="display:none">
+
+    <!-- 메인 캔들 차트 -->
+    <div class="chart-panel">
+      <div class="chart-panel-header">
+        <span><i class="bi bi-bar-chart-line"></i>가격</span>
+        <div id="legend-main" style="display:flex;gap:14px;font-size:11px"></div>
+      </div>
+      <div class="chart-container">
+        <div id="chart-main" style="height:400px"></div>
+      </div>
+      <!-- 캔들 패턴 마커 범례 -->
+      <div class="pattern-legend" id="pattern-legend" style="display:none"></div>
+    </div>
+
+    <!-- 거래량 -->
+    <div class="chart-panel" id="panel-volume">
+      <div class="chart-panel-header">
+        <span><i class="bi bi-droplet-fill"></i>거래량</span>
+        <span id="legend-volume" style="font-size:11px;color:var(--text-secondary)"></span>
+      </div>
+      <div class="chart-container">
+        <div id="chart-volume" style="height:90px"></div>
+      </div>
+    </div>
+
+    <!-- RSI -->
+    <div class="chart-panel" id="panel-rsi">
+      <div class="chart-panel-header">
+        <span><i class="bi bi-activity"></i>RSI (14)</span>
+        <span id="legend-rsi" style="font-size:12px;font-weight:700;color:var(--accent-soft)"></span>
+      </div>
+      <div class="chart-container">
+        <div id="chart-rsi" style="height:110px"></div>
+      </div>
+    </div>
+
+    <!-- MACD (기본 숨김) -->
+    <div class="chart-panel" id="panel-macd" style="display:none">
+      <div class="chart-panel-header">
+        <span><i class="bi bi-bar-chart-steps"></i>MACD</span>
+        <div id="legend-macd" style="display:flex;gap:10px;font-size:11px"></div>
+      </div>
+      <div class="chart-container">
+        <div id="chart-macd" style="height:100px"></div>
+      </div>
+    </div>
+
+    <!-- 스토캐스틱 (기본 숨김) -->
+    <div class="chart-panel" id="panel-stoch" style="display:none">
+      <div class="chart-panel-header">
+        <span><i class="bi bi-arrow-left-right"></i>스토캐스틱</span>
+        <div id="legend-stoch" style="display:flex;gap:10px;font-size:11px"></div>
+      </div>
+      <div class="chart-container">
+        <div id="chart-stoch" style="height:100px"></div>
+      </div>
+    </div>
+
+  </div><!-- /charts-area -->
+
+</div><!-- /main-content -->
+
+<div id="toast-container"></div>
+<script src="/static/chart.js"></script>
+</body>
+</html>

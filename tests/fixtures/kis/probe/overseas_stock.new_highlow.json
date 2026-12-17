@@ -1,0 +1,79 @@
+{
+ "params": {
+  "EXCD": "AMS",
+  "MIXN": "",
+  "VOL_RANG": "0",
+  "GUBN": "1",
+  "GUBN2": "1",
+  "KEYB": "",
+  "AUTH": "",
+  "NDAY": "0",
+  "MINX": "0"
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DAMSTOPP",
+    "excd": "AMS",
+    "symb": "TOPP",
+    "name": "탑포인트 홀딩스",
+    "last": "0.7809",
+    "sign": "2",
+    "diff": "0.3521",
+    "rate": "+82.11",
+    "tvol": "51831730",
+    "pask": "0.8100",
+    "pbid": "0.7520",
+    "n_base": "0.4581",
+    "n_diff": "0.3228",
+    "n_rate": "+70.46",
+    "ename": "TOPPOINT HOLDINGS INC",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DAMSAPUS",
+    "excd": "AMS",
+    "symb": "APUS",
+    "name": "아피메즈 파머슈티컬스 US",
+    "last": "4.4300",
+    "sign": "2",
+    "diff": "1.2800",
+    "rate": "+40.63",
+    "tvol": "2669335",
+    "pask": "4.4900",
+    "pbid": "4.2900",
+    "n_base": "3.4000",
+    "n_diff": "1.0300",
+    "n_rate": "+30.29",
+    "ename": "APIMEDS PHARMACEUTICALS US INC",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DAMSIFED",
+    "excd": "AMS",
+    "symb": "IFED",
+    "name": "ETRACS IFED INVEST WITH THE FED TR ETN",
+    "last": "70.4100",
+    "sign": "2",
+    "diff": "12.1600",
+    "rate": "+20.88",
+    "tvol": "2236",
+    "pask": "2147.4800",
+    "pbid": "56.9100",
+    "n_base": "58.2500",
+    "n_diff": "12.1600",
+    "n_rate": "+20.88",
+    "ename": "UBS AG LONDON ETRACS IFED LARGE CAP US EQUITY TO",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

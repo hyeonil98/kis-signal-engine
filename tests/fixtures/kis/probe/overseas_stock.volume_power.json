@@ -1,0 +1,72 @@
+{
+ "params": {
+  "excd": "HKS",
+  "nday": "0",
+  "vol_rang": "0",
+  "auth": "",
+  "keyb": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "3",
+   "stat": "15분지연",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DHKS00048",
+    "excd": "HKS",
+    "symb": "00048",
+    "name": "C AUTO INT DECO",
+    "last": "0.480",
+    "sign": "2",
+    "diff": "0.045",
+    "rate": "+10.34",
+    "tvol": "240000",
+    "pask": "0.490",
+    "pbid": "0.445",
+    "tpow": "999.99",
+    "powx": "999.99",
+    "ename": "C AUTO INT DECO",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DHKS00073",
+    "excd": "HKS",
+    "symb": "00073",
+    "name": "아시안 과업",
+    "last": "1.600",
+    "sign": "5",
+    "diff": "0.020",
+    "rate": "-1.23",
+    "tvol": "1500",
+    "pask": "1.785",
+    "pbid": "1.505",
+    "tpow": "999.99",
+    "powx": "999.99",
+    "ename": "ASIAN CITRUS",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DHKS00094",
+    "excd": "HKS",
+    "symb": "00094",
+    "name": "녹삼그룹",
+    "last": "0.041",
+    "sign": "2",
+    "diff": "0.002",
+    "rate": "+5.13",
+    "tvol": "960000",
+    "pask": "0.043",
+    "pbid": "0.036",
+    "tpow": "999.99",
+    "powx": "999.99",
+    "ename": "GREENHEART GP",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

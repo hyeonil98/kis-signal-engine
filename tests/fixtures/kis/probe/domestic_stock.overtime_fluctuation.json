@@ -1,0 +1,33 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20234",
+  "fid_div_cls_code": "2",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "",
+  "fid_input_price_2": "",
+  "fid_mrkt_cls_code": "",
+  "fid_trgt_cls_code": "",
+  "fid_trgt_exls_cls_code": "",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output1": {
+   "ovtm_untp_uplm_issu_cnt": "0",
+   "ovtm_untp_ascn_issu_cnt": "0",
+   "ovtm_untp_stnr_issu_cnt": "0",
+   "ovtm_untp_lslm_issu_cnt": "0",
+   "ovtm_untp_down_issu_cnt": "0",
+   "ovtm_untp_acml_vol": "0",
+   "ovtm_untp_acml_tr_pbmn": "0",
+   "ovtm_untp_exch_vol": "0",
+   "ovtm_untp_exch_tr_pbmn": "0",
+   "ovtm_untp_kosdaq_vol": "0",
+   "ovtm_untp_kosdaq_tr_pbmn": "0"
+  },
+  "output2": [],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20168",
+  "fid_div_cls_code": "0",
+  "fid_input_iscd": "0000",
+  "fid_input_price_1": "0",
+  "fid_input_price_2": "1000000",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_shrn_iscd": "463300",
+    "data_rank": "1",
+    "hts_kor_isnm": "RISE 중국본토CSI300",
+    "stck_prpr": "11155",
+    "prdy_vrss": "10",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.09",
+    "acml_vol": "2226",
+    "tday_rltv": "999.99",
+    "seln_cnqn_smtn": "0",
+    "shnu_cnqn_smtn": "2216"
+   },
+   {
+    "stck_shrn_iscd": "0015E0",
+    "data_rank": "2",
+    "hts_kor_isnm": "KIWOOM 엔비디아미국30년국채혼합액티브(H)",
+    "stck_prpr": "9440",
+    "prdy_vrss": "140",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "1.51",
+    "acml_vol": "629",
+    "tday_rltv": "999.99",
+    "seln_cnqn_smtn": "0",
+    "shnu_cnqn_smtn": "629"
+   },
+   {
+    "stck_shrn_iscd": "Q580087",
+    "data_rank": "3",
+    "hts_kor_isnm": "KB 솔랙티브 인버스 천연가스 선물 ETN",
+    "stck_prpr": "9325",
+    "prdy_vrss": "-100",
+    "prdy_vrss_sign": "5",
+    "prdy_ctrt": "-1.06",
+    "acml_vol": "442",
+    "tday_rltv": "999.99",
+    "seln_cnqn_smtn": "0",
+    "shnu_cnqn_smtn": "402"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

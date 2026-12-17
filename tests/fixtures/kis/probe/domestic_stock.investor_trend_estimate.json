@@ -1,0 +1,30 @@
+{
+ "params": {
+  "mksc_shrn_iscd": "005930"
+ },
+ "body": {
+  "output2": [
+   {
+    "bsop_hour_gb": "5",
+    "frgn_fake_ntby_qty": "000000000000875000",
+    "orgn_fake_ntby_qty": "000000000000330000",
+    "sum_fake_ntby_qty": "000000000001205000"
+   },
+   {
+    "bsop_hour_gb": "4",
+    "frgn_fake_ntby_qty": "000000000000481000",
+    "orgn_fake_ntby_qty": "000000000000286000",
+    "sum_fake_ntby_qty": "000000000000767000"
+   },
+   {
+    "bsop_hour_gb": "3",
+    "frgn_fake_ntby_qty": "000000000000268000",
+    "orgn_fake_ntby_qty": "000000000000237000",
+    "sum_fake_ntby_qty": "000000000000505000"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "params": {
+  "cts": "",
+  "f_dt": "20250101",
+  "sht_cd": "",
+  "t_dt": "20250131"
+ },
+ "body": {
+  "output1": [
+   {
+    "record_date": "20250131",
+    "sht_cd": "020560",
+    "isin_name": "아시아나항공",
+    "stk_kind": "보통",
+    "opp_opi_rcpt_term": "020250221",
+    "buy_req_rcpt_term": "020250314",
+    "buy_req_price": "000000010355",
+    "buy_amt_pay_dt": "2025/04/11",
+    "get_meet_dt": "2025/02/25"
+   },
+   {
+    "record_date": "20250131",
+    "sht_cd": "073490",
+    "isin_name": "이노와이어리스",
+    "stk_kind": "보통",
+    "opp_opi_rcpt_term": "020250213",
+    "buy_req_rcpt_term": "",
+    "buy_req_price": "000000000000",
+    "buy_amt_pay_dt": "",
+    "get_meet_dt": ""
+   },
+   {
+    "record_date": "20250131",
+    "sht_cd": "197140",
+    "isin_name": "디지캡",
+    "stk_kind": "보통",
+    "opp_opi_rcpt_term": "020250225",
+    "buy_req_rcpt_term": "020250318",
+    "buy_req_price": "000000002406",
+    "buy_amt_pay_dt": "2025/04/15",
+    "get_meet_dt": "2025/02/27"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

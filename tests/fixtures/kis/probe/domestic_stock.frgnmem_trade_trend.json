@@ -1,0 +1,59 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20432",
+  "fid_input_iscd": "005930",
+  "fid_input_iscd_2": "99999",
+  "fid_mrkt_cls_code": "A",
+  "fid_vol_cnt": ""
+ },
+ "body": {
+  "output1": [
+   {
+    "total_seln_qty": "1171094",
+    "total_shnu_qty": "3282453"
+   }
+  ],
+  "output2": [
+   {
+    "bsop_hour": "175840",
+    "mbcr_name": "JP모간",
+    "hts_kor_isnm": "SK스퀘어",
+    "stck_prpr": "740000",
+    "prdy_vrss": "3000",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "238",
+    "acml_ntby_qty": "11278",
+    "glob_ntby_qty": "23851",
+    "frgn_ntby_qty_icdc": "238"
+   },
+   {
+    "bsop_hour": "175810",
+    "mbcr_name": "JP모간",
+    "hts_kor_isnm": "SK스퀘어",
+    "stck_prpr": "740000",
+    "prdy_vrss": "3000",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "69",
+    "acml_ntby_qty": "11040",
+    "glob_ntby_qty": "23613",
+    "frgn_ntby_qty_icdc": "69"
+   },
+   {
+    "bsop_hour": "175759",
+    "mbcr_name": "JP모간",
+    "hts_kor_isnm": "SK스퀘어",
+    "stck_prpr": "739000",
+    "prdy_vrss": "2000",
+    "prdy_vrss_sign": "2",
+    "cntg_vol": "16",
+    "acml_ntby_qty": "10971",
+    "glob_ntby_qty": "23544",
+    "frgn_ntby_qty_icdc": "16"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

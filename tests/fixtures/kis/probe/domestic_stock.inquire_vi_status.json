@@ -1,0 +1,64 @@
+{
+ "params": {
+  "fid_cond_scr_div_code": "20139",
+  "fid_div_cls_code": "0",
+  "fid_input_date_1": "20200420",
+  "fid_input_iscd": "",
+  "fid_mrkt_cls_code": "0",
+  "fid_rank_sort_cls_code": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": ""
+ },
+ "body": {
+  "output": [
+   {
+    "hts_kor_isnm": "티엔엔터테인먼트",
+    "mksc_shrn_iscd": "131100",
+    "vi_cls_code": "N",
+    "bsop_date": "20200420",
+    "cntg_vi_hour": "180030",
+    "vi_cncl_hour": "180238",
+    "vi_kind_code": "2",
+    "vi_prc": "2865",
+    "vi_stnd_prc": "0",
+    "vi_dprt": "0.00",
+    "vi_dmc_stnd_prc": "2655",
+    "vi_dmc_dprt": "7.91",
+    "vi_count": "1"
+   },
+   {
+    "hts_kor_isnm": "성호전자",
+    "mksc_shrn_iscd": "043260",
+    "vi_cls_code": "N",
+    "bsop_date": "20200420",
+    "cntg_vi_hour": "175030",
+    "vi_cncl_hour": "175233",
+    "vi_kind_code": "2",
+    "vi_prc": "568",
+    "vi_stnd_prc": "0",
+    "vi_dprt": "0.00",
+    "vi_dmc_stnd_prc": "610",
+    "vi_dmc_dprt": "-6.89",
+    "vi_count": "2"
+   },
+   {
+    "hts_kor_isnm": "한탑",
+    "mksc_shrn_iscd": "002680",
+    "vi_cls_code": "N",
+    "bsop_date": "20200420",
+    "cntg_vi_hour": "175030",
+    "vi_cncl_hour": "175236",
+    "vi_kind_code": "2",
+    "vi_prc": "2235",
+    "vi_stnd_prc": "0",
+    "vi_dprt": "0.00",
+    "vi_dmc_stnd_prc": "2070",
+    "vi_dmc_dprt": "7.97",
+    "vi_count": "1"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "20180",
+  "fid_div_cls_code": "0",
+  "fid_input_cnt_1": "1",
+  "fid_input_iscd": "0000",
+  "fid_input_iscd_2": "000000",
+  "fid_input_price_1": "0",
+  "fid_input_price_2": "0",
+  "fid_trgt_cls_code": "0",
+  "fid_trgt_exls_cls_code": "0",
+  "fid_vol_cnt": "0"
+ },
+ "body": {
+  "output": [
+   {
+    "mrkt_div_cls_name": "코스피",
+    "mksc_shrn_iscd": "005930",
+    "hts_kor_isnm": "삼성전자",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25155133",
+    "acml_tr_pbmn": "4713305237000",
+    "askp": "186100",
+    "bidp": "186000",
+    "data_rank": "1",
+    "inter_issu_reg_csnu": "10663612"
+   },
+   {
+    "mrkt_div_cls_name": "코스피",
+    "mksc_shrn_iscd": "000660",
+    "hts_kor_isnm": "SK하이닉스",
+    "stck_prpr": "1253000",
+    "prdy_vrss": "24000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "1.95",
+    "acml_vol": "3310399",
+    "acml_tr_pbmn": "4220885867500",
+    "askp": "1254000",
+    "bidp": "1253000",
+    "data_rank": "2",
+    "inter_issu_reg_csnu": "8686561"
+   },
+   {
+    "mrkt_div_cls_name": "코스피",
+    "mksc_shrn_iscd": "005935",
+    "hts_kor_isnm": "삼성전자우",
+    "stck_prpr": "157800",
+    "prdy_vrss": "6200",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "4.09",
+    "acml_vol": "3810351",
+    "acml_tr_pbmn": "600071672700",
+    "askp": "157400",
+    "bidp": "157300",
+    "data_rank": "3",
+    "inter_issu_reg_csnu": "1216395"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

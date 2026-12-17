@@ -1,0 +1,86 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "11216",
+  "fid_input_iscd": "069500"
+ },
+ "body": {
+  "output1": {
+   "stck_prpr": "83695",
+   "prdy_vrss": "1670",
+   "prdy_vrss_sign": "2",
+   "prdy_ctrt": "2.04",
+   "etf_cnfg_issu_avls": "414494",
+   "nav": "83578.19",
+   "nav_prdy_vrss_sign": "2",
+   "nav_prdy_vrss": "1536.72",
+   "nav_prdy_ctrt": "1.87",
+   "etf_ntas_ttam": "208713",
+   "prdy_clpr_nav": "82041.47",
+   "oprc_nav": "83344.00",
+   "hprc_nav": "85288.20",
+   "lprc_nav": "82604.86",
+   "etf_cu_unit_scrt_cnt": "50000",
+   "etf_cnfg_issu_cnt": "201"
+  },
+  "output2": [
+   {
+    "stck_shrn_iscd": "005930",
+    "hts_kor_isnm": "삼성전자",
+    "stck_prpr": "186700",
+    "prdy_vrss": "4300",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "2.36",
+    "acml_vol": "25155133",
+    "acml_tr_pbmn": "4713305237000",
+    "etf_cu_unit_scrt_cnt": "6993",
+    "tday_rsfl_rate": "4.17",
+    "prdy_vrss_vol": "13407057",
+    "tr_pbmn_tnrt": "0.43",
+    "hts_avls": "10915002",
+    "etf_cnfg_issu_avls": "1305593100",
+    "etf_cnfg_issu_rlim": "31.50",
+    "etf_vltn_amt": "1275523200"
+   },
+   {
+    "stck_shrn_iscd": "000660",
+    "hts_kor_isnm": "SK하이닉스",
+    "stck_prpr": "1253000",
+    "prdy_vrss": "24000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "1.95",
+    "acml_vol": "3310399",
+    "acml_tr_pbmn": "4220885867500",
+    "etf_cu_unit_scrt_cnt": "824",
+    "tday_rsfl_rate": "5.04",
+    "prdy_vrss_vol": "1120448",
+    "tr_pbmn_tnrt": "0.48",
+    "hts_avls": "8856193",
+    "etf_cnfg_issu_avls": "1032472000",
+    "etf_cnfg_issu_rlim": "24.91",
+    "etf_vltn_amt": "1012696000"
+   },
+   {
+    "stck_shrn_iscd": "402340",
+    "hts_kor_isnm": "SK스퀘어",
+    "stck_prpr": "740000",
+    "prdy_vrss": "3000",
+    "prdy_vrss_sign": "2",
+    "prdy_ctrt": "0.41",
+    "acml_vol": "643941",
+    "acml_tr_pbmn": "481843652500",
+    "etf_cu_unit_scrt_cnt": "138",
+    "tday_rsfl_rate": "6.24",
+    "prdy_vrss_vol": "147141",
+    "tr_pbmn_tnrt": "0.49",
+    "hts_avls": "976238",
+    "etf_cnfg_issu_avls": "102120000",
+    "etf_cnfg_issu_rlim": "2.46",
+    "etf_vltn_amt": "101706000"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "params": {
+  "class_cd": "",
+  "cts": "",
+  "data_dt": "",
+  "data_tm": "",
+  "exchange_cd": "",
+  "info_gb": "",
+  "nation_cd": "",
+  "symb": ""
+ },
+ "body": {
+  "outblock1": [
+   {
+    "info_gb": "t",
+    "news_key": "AKR20261211002500016",
+    "data_dt": "20261211",
+    "data_tm": "014840",
+    "class_cd": "03",
+    "class_name": "전략/산업",
+    "source": "연합미국",
+    "nation_cd": "US",
+    "exchange_cd": "",
+    "symb": "",
+    "symb_name": "",
+    "title": "[뉴욕 금가격] 美 CPI 후 강달러에 하락…1.2%↓"
+   },
+   {
+    "info_gb": "t",
+    "news_key": "AKR20261211001800016",
+    "data_dt": "20261211",
+    "data_tm": "010557",
+    "class_cd": "99",
+    "class_name": "기타",
+    "source": "연합미국",
+    "nation_cd": "US",
+    "exchange_cd": "NAS",
+    "symb": "AVGO",
+    "symb_name": "브로드컴",
+    "title": "머스크 \"AI 부채 위기 이미 와\"…필리지수 1.8%↓"
+   },
+   {
+    "info_gb": "t",
+    "news_key": "ICH812644",
+    "data_dt": "20261211",
+    "data_tm": "003052",
+    "class_cd": "01",
+    "class_name": "시황",
+    "source": "연합미국",
+    "nation_cd": "US",
+    "exchange_cd": "",
+    "symb": "",
+    "symb_name": "",
+    "title": "<장중시황> 미 연준 매파적 기조와 지속적인 인플레이션에 증시 하락"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

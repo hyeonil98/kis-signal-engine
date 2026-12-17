@@ -1,0 +1,76 @@
+{
+ "params": {
+  "EXCD": "NYS",
+  "MIXN": "",
+  "VOL_RANG": "0",
+  "KEYB": "",
+  "AUTH": "",
+  "MINX": "0"
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DNYSHPE/C",
+    "excd": "NYS",
+    "symb": "HPE/C",
+    "knam": "휴렛 팩커드 엔터프라이즈 우선주 C(7.625% 2027-09",
+    "last": "114.5400",
+    "sign": "5",
+    "diff": "6.0900",
+    "rate": "-5.05",
+    "tvol": "31781",
+    "pask": "114.8000",
+    "pbid": "114.4200",
+    "n_tvol": "1759",
+    "n_diff": "30022",
+    "n_rate": "+1706.77",
+    "enam": "HEWLETT PACKARD ENTERPRISE CO 7.625% SERIES C MA",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNYSDTF",
+    "excd": "NYS",
+    "symb": "DTF",
+    "knam": "DTF TAX FREE INCOME 2028 TERM",
+    "last": "11.3700",
+    "sign": "5",
+    "diff": "0.0800",
+    "rate": "-0.70",
+    "tvol": "1248",
+    "pask": "11.7900",
+    "pbid": "11.4000",
+    "n_tvol": "233",
+    "n_diff": "1015",
+    "n_rate": "+435.62",
+    "enam": "DTF TAX-FREE INCOME 2028 TERM FD IN",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNYSTRTX/C",
+    "excd": "NYS",
+    "symb": "TRTX/C",
+    "knam": "TPG 리 파이낸스 트러스트 우선주 C(6.250% 누적 상",
+    "last": "16.3000",
+    "sign": "5",
+    "diff": "0.2419",
+    "rate": "-1.46",
+    "tvol": "3065",
+    "pask": "16.6300",
+    "pbid": "16.1600",
+    "n_tvol": "810",
+    "n_diff": "2255",
+    "n_rate": "+278.40",
+    "enam": "TPG RE FINANCE TRUST INC 6.25% CUM RED PREF SHS",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

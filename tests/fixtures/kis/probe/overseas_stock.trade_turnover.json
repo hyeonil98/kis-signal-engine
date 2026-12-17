@@ -1,0 +1,77 @@
+{
+ "params": {
+  "excd": "SHS",
+  "nday": "0",
+  "vol_rang": "0",
+  "keyb": "",
+  "auth": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "3",
+   "stat": "15분지연",
+   "crec": "100",
+   "trec": "2399",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DSHS510210",
+    "excd": "SHS",
+    "symb": "510210",
+    "name": "FULLGOAL SSE COMPOSITE",
+    "last": "0.950",
+    "sign": "2",
+    "diff": "0.004",
+    "rate": "+0.42",
+    "pask": "0.951",
+    "pbid": "0.950",
+    "tvol": "496146617",
+    "shar": "56638500",
+    "tover": "+875.99",
+    "rank": "1",
+    "ename": "FULLGOAL FUND MANAGEMENT CO LTD SHANGHAI COMPOSI",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DSHS511010",
+    "excd": "SHS",
+    "symb": "511010",
+    "name": "GUOTAI SSE DELIVERABLE 5Y TREASURY BOND",
+    "last": "141.824",
+    "sign": "2",
+    "diff": "0.097",
+    "rate": "+0.07",
+    "pask": "141.825",
+    "pbid": "141.824",
+    "tvol": "22941200",
+    "shar": "3276300",
+    "tover": "+700.22",
+    "rank": "2",
+    "ename": "GUOTAI ASSET MANAGEMENT CO SSE 5 DELIVERABLE YR",
+    "e_ordyn": ""
+   },
+   {
+    "rsym": "DSHS512600",
+    "excd": "SHS",
+    "symb": "512600",
+    "name": "HARVEST CORE CONSUMPTION",
+    "last": "0.645",
+    "sign": "2",
+    "diff": "0.012",
+    "rate": "+1.90",
+    "pask": "0.646",
+    "pbid": "0.645",
+    "tvol": "30749500",
+    "shar": "4951200",
+    "tover": "+621.05",
+    "rank": "3",
+    "ename": "HARVEST FUND MANAGEMENT CSI PRIMARY CONSUMPTION",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

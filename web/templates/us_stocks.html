@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — 미국주식</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .db-panel {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 18px; min-width: 0; margin-bottom: 18px;
+    }
+    .db-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+      color: var(--text-muted); margin-bottom: 14px;
+    }
+    .metric { background: var(--bg-surface); border: 1px solid var(--border);
+              border-radius: var(--radius-sm); padding: 12px 14px; }
+    .metric-label { font-size: 10.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font-size: 18px; font-weight: 700; color: var(--text-primary); word-break: break-all; }
+    .metric-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+
+    .health-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .health-row:last-child { border-bottom: 0; }
+    .health-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+    .ok   { background: var(--green); }
+    .warn { background: var(--yellow); }
+    .bad  { background: var(--bull); }
+    .health-name { min-width: 120px; color: var(--text-primary); font-weight: 600; }
+    .health-meta { color: var(--text-muted); }
+
+    .mig-row { padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .mig-row:last-child { border-bottom: 0; }
+    .mig-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mig-name { color: var(--text-primary); font-weight: 600; }
+    .mig-tag { font-size: 10px; padding: 2px 7px; border-radius: 999px; }
+    .risk-low  { background: rgba(0,200,83,.15);  color: var(--green); }
+    .risk-mid  { background: rgba(255,214,0,.15); color: var(--yellow); }
+    .mig-cmd {
+      display: block; margin-top: 6px; padding: 7px 9px; font-size: 11px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--accent-soft); overflow-x: auto; white-space: pre;
+    }
+    .mig-revert { font-size: 10.5px; color: var(--text-muted); margin-top: 5px; }
+
+    .db-note {
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 11.5px;
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-secondary);
+    }
+    .db-warn {
+      padding: 10px 12px; border-radius: var(--radius-sm); font-size: 11.5px;
+      background: rgba(255,59,48,.10); border: 1px solid rgba(255,59,48,.35); color: var(--bull);
+    }
+    .table-wrap { overflow-x: auto; }
+    .bar { height: 5px; border-radius: 3px; background: var(--accent); min-width: 2px; }
+
+    /* ── 새 화면 전용 보강 ──
+       db_tools.html 의 뼈대를 빌려 왔는데 툴바·검색 입력은 stocks.html 쪽에만
+       있었다. 클래스는 있는데 정의가 없으면 화면은 200 으로 뜨면서 스타일만
+       빠진다 — 눈으로 보기 전엔 모른다. 여기서 같은 정의를 갖춰 둔다. */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .search-wrap { position: relative; flex: 0 0 260px; }
+    .search-input {
+      width: 100%; padding: 8px 36px 8px 12px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 13px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .search-icon {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--text-muted); font-size: 14px; pointer-events: none;
+    }
+    .sector-select {
+      padding: 6px 10px; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 12px;
+      min-width: 130px;
+    }
+    .sector-select:focus { outline: none; border-color: var(--accent); }
+    .toolbar .btn { padding: 7px 14px; font-size: 12px; }
+    /* 표가 길어져도 페이지가 가로로 밀리지 않게 — 넘침은 표 안에서 해결한다 */
+    .table-scroll { overflow-x: auto; min-width: 0; }
+    /* 심볼은 눌러서 일봉을 여는 링크다. 눌러도 되는 것처럼 보여야 한다 */
+    .us-sym { color: var(--accent-soft); text-decoration: none; }
+    .us-sym:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon"><img src="/static/favicon.svg" width="18" height="18" alt="logo"></div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link active">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="main-content">
+
+  <div class="page-header" style="margin-bottom:20px">
+    <div>
+      <h1 class="page-title"><i class="bi bi-globe-americas" style="margin-right:8px"></i>미국주식</h1>
+      <p class="page-sub">나스닥·뉴욕·아멕스 일봉 수집 현황과 <code>us_momentum</code> 전략 신호</p>
+    </div>
+  </div>
+
+  <div class="db-grid" id="us-summary"><div class="db-note">불러오는 중…</div></div>
+
+  <div class="db-panel">
+    <div class="db-title">전략 신호 — 미국 52주 신고가 모멘텀</div>
+    <div class="db-note" style="margin-bottom:12px">
+      DB 조회가 아니라 <b>그 자리에서 스캔</b>한다(몇 초 걸린다). 기준일 기본값은
+      <b>수집된 마지막 거래일</b>이다 — 오늘 날짜로 잡으면 한국 낮에는 미국 장이
+      아직 안 끝나 늘 0건이 된다.
+      <br><b>검증된 전략이 아니다.</b> 13개월 측정에서 거래당 평균 +0.24%, 중앙값은 음수였다.
+    </div>
+    <div class="toolbar" style="margin-bottom:12px">
+      <input type="date" id="us-sig-date" class="search-input" style="flex:0 0 160px">
+      <select id="us-sig-exchange" class="sector-select">
+        <option value="">전 거래소</option>
+        <option value="NAS">나스닥</option>
+        <option value="NYS">뉴욕</option>
+        <option value="AMS">아멕스</option>
+      </select>
+      <button class="btn btn-primary" id="us-sig-run">신호 스캔</button>
+    </div>
+    <div id="us-signals"><div class="db-note">‘신호 스캔’ 을 누르세요</div></div>
+  </div>
+
+  <div class="db-panel">
+    <div class="db-title">종목 조회</div>
+    <div class="toolbar" style="margin-bottom:12px">
+      <div class="search-wrap">
+        <input type="text" id="us-q" class="search-input" placeholder="심볼 또는 영문명 (예: AAPL, APPLE)">
+        <i class="bi bi-search search-icon"></i>
+      </div>
+      <select id="us-exchange" class="sector-select">
+        <option value="">전 거래소</option>
+        <option value="NAS">나스닥</option>
+        <option value="NYS">뉴욕</option>
+        <option value="AMS">아멕스</option>
+      </select>
+      <button class="btn" id="us-search">검색</button>
+    </div>
+    <div id="us-stocks"><div class="db-note">검색어를 입력하세요</div></div>
+    <div id="us-prices" style="margin-top:14px"></div>
+  </div>
+
+  <div class="db-panel">
+    <div class="db-title">수집 구멍 — 없는 · 짧은 · 끊긴 종목</div>
+    <div class="db-note" style="margin-bottom:12px">
+      전략은 이 셋을 <b>“조건 미달” 과 구분하지 못한다.</b> 지표가 252거래일을 요구하므로
+      이력이 짧으면 NaN 이 되어 조용히 빠진다. 메우려면
+      <code>run_batch.py --steps us_backfill</code> 을 돌린다.
+      <br><b>SHORT 대부분은 정상이다</b> — 최근 상장 종목은 API 에 과거가 아예 없다.
+    </div>
+    <div class="toolbar" style="margin-bottom:12px">
+      <label class="db-note" style="margin:0">최소 행수
+        <input type="number" id="us-min-rows" class="search-input" value="0" min="0" style="width:90px;display:inline-block">
+      </label>
+      <button class="btn" id="us-gaps-run">다시 보기</button>
+    </div>
+    <div id="us-gaps"><div class="db-note">불러오는 중…</div></div>
+  </div>
+
+</div>
+<script src="/static/us_stocks.js"></script>
+</body>
+</html>

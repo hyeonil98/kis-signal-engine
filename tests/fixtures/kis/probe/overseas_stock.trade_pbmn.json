@@ -1,0 +1,79 @@
+{
+ "params": {
+  "excd": "NAS",
+  "nday": "0",
+  "vol_rang": "0",
+  "auth": "",
+  "keyb": "",
+  "prc1": "",
+  "prc2": ""
+ },
+ "body": {
+  "output1": {
+   "zdiv": "4",
+   "stat": "무료실시간",
+   "crec": "100",
+   "trec": "4603",
+   "nrec": "100"
+  },
+  "output2": [
+   {
+    "rsym": "DNASMU",
+    "excd": "NAS",
+    "symb": "MU",
+    "name": "마이크론 테크놀로지",
+    "last": "720.5550",
+    "sign": "5",
+    "diff": "18.5250",
+    "rate": "-2.51",
+    "pask": "720.7300",
+    "pbid": "720.4600",
+    "tvol": "22888505",
+    "tamt": "17080290550",
+    "a_tamt": "17080290550",
+    "rank": "1",
+    "ename": "MICRON TECHNOLOGY INC",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASNVDA",
+    "excd": "NAS",
+    "symb": "NVDA",
+    "name": "엔비디아",
+    "last": "126.3550",
+    "sign": "5",
+    "diff": "6.4650",
+    "rate": "-4.87",
+    "pask": "126.3600",
+    "pbid": "126.3400",
+    "tvol": "124007434",
+    "tamt": "15955020662",
+    "a_tamt": "15955020662",
+    "rank": "2",
+    "ename": "NVIDIA CORP",
+    "e_ordyn": "○"
+   },
+   {
+    "rsym": "DNASQQQ",
+    "excd": "NAS",
+    "symb": "QQQ",
+    "name": "INVESCO QQQ TRUST",
+    "last": "634.7603",
+    "sign": "5",
+    "diff": "18.9297",
+    "rate": "-2.90",
+    "pask": "634.8300",
+    "pbid": "634.8200",
+    "tvol": "19852158",
+    "tamt": "12798900441",
+    "a_tamt": "12798900441",
+    "rank": "3",
+    "ename": "INVESCO QQQ TRUST UNIT SER 1",
+    "e_ordyn": "○"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

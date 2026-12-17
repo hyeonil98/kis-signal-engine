@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자동 트레이딩 관리 시스템 — KIS API</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+  <style>
+    .kis-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1000px) { .kis-layout { grid-template-columns: 1fr; } }
+
+    .kis-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-width: 0;                 /* 카드가 가로로 밀지 않게 */
+    }
+    .kis-side { position: sticky; top: 72px; max-height: calc(100vh - 96px); overflow-y: auto; }
+
+    .kis-search {
+      width: 100%; padding: 7px 9px; margin-bottom: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 12px;
+    }
+    .kis-search:focus { outline: none; border-color: var(--accent); }
+
+    .kis-group { margin-bottom: 6px; }
+    .kis-group-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; cursor: pointer; border-radius: var(--radius-sm);
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+    }
+    .kis-group-head:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .kis-group-count { font-size: 10px; color: var(--text-muted); }
+    .kis-api-list { display: none; padding: 2px 0 6px 8px; }
+    .kis-group.open .kis-api-list { display: block; }
+    .kis-api {
+      display: block; width: 100%; text-align: left;
+      padding: 5px 8px; border: 0; background: none; cursor: pointer;
+      color: var(--text-secondary); font-size: 11.5px; border-radius: var(--radius-sm);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .kis-api:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .kis-api.active { background: var(--accent); color: #fff; }
+    .kis-api .kis-badge { font-size: 9px; margin-right: 5px; opacity: .8; }
+
+    .kis-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .kis-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+    .kis-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; word-break: break-all; }
+    .kis-meta code { color: var(--accent-soft); }
+
+    .kis-tag {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; letter-spacing: .3px;
+    }
+    .tag-get  { background: rgba(0,200,83,.15);  color: var(--green); }
+    .tag-post { background: rgba(255,59,48,.15); color: var(--bull); }
+    .tag-ws   { background: rgba(123,97,255,.15); color: var(--purple); }
+
+    .kis-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-top: 14px; }
+    .kis-field label { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; }
+    .kis-field .req { color: var(--bull); margin-left: 3px; }
+    .kis-field .apikey { color: var(--text-muted); font-size: 10px; margin-left: 4px; }
+    .kis-field input {
+      width: 100%; padding: 6px 8px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary); font-size: 12px;
+    }
+    .kis-field input:focus { outline: none; border-color: var(--accent); }
+    .kis-field .hint { font-size: 10px; color: var(--text-muted); margin-top: 3px;
+                       overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .kis-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .kis-check { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); }
+
+    .kis-warn {
+      margin-top: 12px; padding: 9px 11px; border-radius: var(--radius-sm);
+      background: rgba(255,59,48,.10); border: 1px solid rgba(255,59,48,.35);
+      color: var(--bull); font-size: 11.5px;
+    }
+    .kis-note {
+      margin-top: 12px; padding: 9px 11px; border-radius: var(--radius-sm);
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 11.5px;
+    }
+
+    .kis-result { margin-top: 16px; }
+    .kis-result pre {
+      margin: 0; padding: 12px; max-height: 460px; overflow: auto;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-primary);
+      font-size: 11.5px; line-height: 1.55; white-space: pre;
+    }
+    .kis-stat { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+    .kis-stat b { color: var(--text-primary); font-weight: 600; }
+
+    .kis-tabs { display: flex; gap: 6px; margin: 14px 0 0; }
+    .kis-tab {
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      color: var(--text-secondary); font-size: 11px;
+    }
+    .kis-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .kis-summary { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+    .kis-summary b { color: var(--text-primary); }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav class="top-nav">
+  <div style="display:flex;align-items:center">
+    <div class="nav-brand">
+      <div class="logo-icon"><img src="/static/favicon.svg" width="18" height="18" alt="logo"></div>
+      <div>
+        <span>자동 트레이딩</span>
+        <span class="brand-sub">Auto Trading System</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="/" class="nav-link">모니터링</a>
+      <a href="/trade-history" class="nav-link">매매내역</a>
+      <a href="/analytics" class="nav-link">성과 분석</a>
+      <a href="/screener" class="nav-link">스크리너</a>
+      <a href="/backtest" class="nav-link">백테스트</a>
+      <a href="/strategy-builder" class="nav-link">전략 빌더</a>
+      <a href="/chart" class="nav-link">차트</a>
+      <a href="/stocks" class="nav-link">종목 조회</a>
+      <a href="/paper-trading" class="nav-link">모의투자</a>
+      <a href="/batch" class="nav-link">배치 관리</a>
+      <a href="/kis" class="nav-link active">KIS API</a>
+      <a href="/ml" class="nav-link">머신러닝</a>
+      <a href="/db-tools" class="nav-link">DB 도구</a>
+      <a href="/us-stocks" class="nav-link">미국주식</a>
+      <a href="/logs" class="nav-link">로그</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="다크/라이트 모드">
+      <i class="bi bi-sun-fill" id="theme-icon"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="main-content">
+
+  <div class="page-header" style="margin-bottom:20px">
+    <div>
+      <h1 class="page-title"><i class="bi bi-plug" style="margin-right:8px"></i>KIS API</h1>
+      <p class="page-sub">
+        한국투자증권 오픈API 국내주식·해외주식 전 기능을 화면에서 그대로 호출한다.
+      </p>
+    </div>
+  </div>
+
+  <div class="kis-summary" id="kis-summary">
+    <span>불러오는 중…</span>
+  </div>
+
+  <div class="kis-layout">
+    <!-- 좌: 분류 트리 -->
+    <aside class="kis-panel kis-side">
+      <input class="kis-search" id="kis-search" type="text"
+             placeholder="API 이름·코드 검색 (예: 거래량, order_cash)" oninput="kisFilter()">
+      <div id="kis-tree"></div>
+    </aside>
+
+    <!-- 우: 상세 + 실행 -->
+    <section class="kis-panel" id="kis-detail">
+      <div class="kis-note">
+        왼쪽에서 API 를 고르면 파라미터 입력 폼이 여기에 만들어진다.
+        조회(GET)는 바로 실행되고, <b>주문 계열(POST)은 확인을 거쳐야</b> 열린다.
+      </div>
+    </section>
+  </div>
+
+</div>
+
+<script src="/static/kis.js"></script>
+</body>
+</html>

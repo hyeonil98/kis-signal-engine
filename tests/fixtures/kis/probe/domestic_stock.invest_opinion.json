@@ -1,0 +1,58 @@
+{
+ "params": {
+  "fid_cond_mrkt_div_code": "J",
+  "fid_cond_scr_div_code": "16633",
+  "fid_input_date_1": "20250101",
+  "fid_input_date_2": "20250617",
+  "fid_input_iscd": "005930"
+ },
+ "body": {
+  "output": [
+   {
+    "stck_bsop_date": "20250613",
+    "invt_opnn": "BUY",
+    "invt_opnn_cls_code": "2",
+    "rgbf_invt_opnn": "BUY",
+    "rgbf_invt_opnn_cls_code": "3",
+    "mbcr_name": "한화투자",
+    "hts_goal_prc": "79000",
+    "stck_prdy_clpr": "59500",
+    "stck_nday_esdg": "-19500",
+    "nday_dprt": "-24.68",
+    "stft_esdg": "107700",
+    "dprt": "136.33"
+   },
+   {
+    "stck_bsop_date": "20250521",
+    "invt_opnn": "BUY",
+    "invt_opnn_cls_code": "2",
+    "rgbf_invt_opnn": "BUY",
+    "rgbf_invt_opnn_cls_code": "3",
+    "mbcr_name": "대신",
+    "hts_goal_prc": "74000",
+    "stck_prdy_clpr": "55900",
+    "stck_nday_esdg": "-18100",
+    "nday_dprt": "-24.46",
+    "stft_esdg": "112700",
+    "dprt": "152.30"
+   },
+   {
+    "stck_bsop_date": "20250502",
+    "invt_opnn": "BUY",
+    "invt_opnn_cls_code": "2",
+    "rgbf_invt_opnn": "BUY",
+    "rgbf_invt_opnn_cls_code": "3",
+    "mbcr_name": "다올투자",
+    "hts_goal_prc": "71000",
+    "stck_prdy_clpr": "55500",
+    "stck_nday_esdg": "-15500",
+    "nday_dprt": "-21.83",
+    "stft_esdg": "115700",
+    "dprt": "162.96"
+   }
+  ],
+  "rt_cd": "0",
+  "msg_cd": "MCA00000",
+  "msg1": "정상처리 되었습니다."
+ }
+}

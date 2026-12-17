@@ -1,0 +1,69 @@
+{
+ "params": {
+  "ctx_area_fk200": "",
+  "ctx_area_nk100": "",
+  "excg_dvsn_cd": "00",
+  "inqr_dvsn_1": "0",
+  "pdno": "",
+  "thco_stln_psbl_yn": "Y"
+ },
+ "body": {
+  "ctx_area_fk200": "00!^!^Y!^0                                                                                                                                                                                              ",
+  "ctx_area_nk100": "�Ｚ����                                                                                            ",
+  "output1": [
+   {
+    "pdno": "265520",
+    "prdt_name": "AP시스템",
+    "papr": "500",
+    "bfdy_clpr": "15670",
+    "sbst_prvs": "11280",
+    "tr_stop_dvsn_name": "정상",
+    "psbl_yn_name": "가능",
+    "lmt_qty1": "4",
+    "use_qty1": "0",
+    "trad_psbl_qty2": "4",
+    "rght_type_cd": "06",
+    "bass_dt": "20261231",
+    "psbl_yn": "Y"
+   },
+   {
+    "pdno": "001040",
+    "prdt_name": "CJ",
+    "papr": "5000",
+    "bfdy_clpr": "137700",
+    "sbst_prvs": "101890",
+    "tr_stop_dvsn_name": "정상",
+    "psbl_yn_name": "가능",
+    "lmt_qty1": "3",
+    "use_qty1": "0",
+    "trad_psbl_qty2": "3",
+    "rght_type_cd": "06",
+    "bass_dt": "20261231",
+    "psbl_yn": "Y"
+   },
+   {
+    "pdno": "000120",
+    "prdt_name": "CJ대한통운",
+    "papr": "5000",
+    "bfdy_clpr": "74700",
+    "sbst_prvs": "58260",
+    "tr_stop_dvsn_name": "정상",
+    "psbl_yn_name": "가능",
+    "lmt_qty1": "5",
+    "use_qty1": "0",
+    "trad_psbl_qty2": "5",
+    "rght_type_cd": "06",
+    "bass_dt": "20261231",
+    "psbl_yn": "Y"
+   }
+  ],
+  "output2": {
+   "tot_stup_lmt_qty": "12832",
+   "brch_lmt_qty": "0",
+   "rqst_psbl_qty": "12832"
+  },
+  "rt_cd": "0",
+  "msg_cd": "KIOK0500",
+  "msg1": "조회가 계속됩니다..다음버튼을 Click 하십시오.                                   "
+ }
+}
